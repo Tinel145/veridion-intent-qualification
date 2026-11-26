@@ -7,8 +7,9 @@ The system answers two questions for every company it considers. Does the struct
 1. **Normalize the data.** The catalog contains 477 JSONL profiles. In 64, the address and primary NAICS are stored as string representations of dictionaries. The loader normalizes both forms and gives every record a stable identifier within this file. Country comes from the primary address. The loader retains field boundaries between offerings, descriptions, target markets, business models and industry codes.
 2. **Compile the query.** The parser uses complete query forms for the 12 example intents. Several paraphrases, locations and numeric thresholds can vary. The output contains a topic and typed constraints. Numeric comparisons are strict. For example, a 1,000-person company fails a requirement for more than 1,000 employees.
 3. **Apply structured constraints first.** A known contradiction eliminates a candidate. An unavailable value leaves the criterion unverified and prevents automatic qualification. The dataset is missing employee count in 188 profiles, founding year in 131, and revenue in 93.
-4. **Score evidence for the business criteria.** Field-aware rules evaluate each criterion as supported, partial or unverified. For battery supply, a manufacturing or supply term near a component in one offering or description sentence provides evidence of the requested role. A separate criterion checks electric vehicle applicability. For cosmetics packaging, the policy looks for a packaging supplier and for an application in cosmetics or personal care. The target market can support applicability without proving the supplier role. Each criterion includes traceable evidence excerpts.
-5. **Rank and group.** Qualified candidates come first, followed by candidates that require review. Within each group, the sort uses the count of supported criteria, the sum of evidence strengths, then the number of supporting fields. The source line breaks remaining ties. Profiles are merged when normalized domain, name and country all agree. That rule protects distinct subsidiaries that share a domain but leaves some duplicate profiles with incomplete identifiers.
+4. **Retrieve candidates by meaning.** A local BGE-small-en-v1.5 encoder maps the query and company profiles into 384-dimensional vectors. Profile vectors are produced offline or at first startup and cached against a hash of the profile text. The engine selects up to 100 eligible profiles by cosine similarity. The query embedding and one matrix–vector multiplication replace per-profile model inference at request time.
+5. **Score evidence for the business criteria.** Field-aware rules evaluate each criterion as supported, partial or unverified. For battery supply, a manufacturing or supply term near a component in one offering or description sentence provides evidence of the requested role. A separate criterion checks electric vehicle applicability. For cosmetics packaging, the policy looks for a packaging supplier and for an application in cosmetics or personal care. The target market can support applicability without proving the supplier role. Each criterion includes traceable evidence excerpts.
+6. **Rank and group.** Qualified candidates come first, followed by candidates that require review. Within each group, the sort uses the count of supported criteria, the sum of evidence strengths, then the number of supporting fields. Cosine similarity breaks ties between equal evidence scores, followed by the source line. Profiles are merged when normalized domain, name and country all agree. That rule protects distinct subsidiaries that share a domain but leaves some duplicate profiles with incomplete identifiers.
 
 ### Interpretation choices
 
@@ -24,42 +25,51 @@ The system answers two questions for every company it considers. Does the struct
 
 ## 2. Trade-offs and evaluation
 
-The rules are deterministic, require no model inference and make decisions inspectable. They can be tuned from individual failures. Their vocabulary and query grammar require maintenance. An unseen query structure is rejected explicitly. The policy can miss equivalent wording within supported queries, and local phrase matches cannot reliably resolve the business role in a complex sentence.
+The hybrid design uses a small local encoder for semantic retrieval and explicit policies for qualification. The encoder helps find nearby concepts. The policy resolves criteria that cosine similarity cannot enforce, such as a location, an employee threshold or a manufacturer versus a buyer. The bounded shortlist adds a recall trade-off. With only 477 profiles, the exhaustive rules-only run is practical and serves as an ablation. The grammar and evidence vocabulary still require maintenance. Unsupported intent families and extra unsupported constraints produce an explicit error.
 
-The comparison baseline uses a TF-IDF cosine ranker over profile text and place codes. It has no structured filtering or business-role checks. The evaluation combines the top five results from both methods for each supplied query with a few additional cases from the dataset. Its 115 relevance judgments use grades of 0 for irrelevant, 1 for plausible or incomplete, and 2 for a supported match. Judgment rationales are in the CSV. They were prepared from the supplied descriptions and fields during development, with no external verification or independent second annotator.
+The comparison uses four modes. TF-IDF cosine and dense cosine rank the entire catalog without qualification. Rules-only applies typed filters and evidence qualification to every eligible profile. Hybrid adds semantic shortlisting after typed filters and uses cosine for evidence-score ties. The evaluation pools the top five from each method for each supplied query, plus some extra cases. The 162 query–profile judgments are 0 for irrelevant, 1 for plausible or incomplete, and 2 for a supported match. The judgment rationales come from the supplied profiles and were prepared during development without external verification or an independent second annotator.
 
-The evaluator measures nDCG@5 on the ranked judged subset and also reports judgment coverage in the actual top five. For this run all five positions were judged for both systems on all 12 queries. Macro nDCG@5 was **0.5043** for TF-IDF and **0.9946** for qualification. This comparison is a development-set diagnostic. The same query families shaped the criteria and the judgments, so the score cannot estimate performance on unseen intents or measure catalog-wide recall. The label pool includes review candidates in the ranking because finding a plausible company can still be useful when the data cannot establish all requirements.
-
-On this machine, with the catalog in memory and 20 repetitions per query, median latency was about **0.2 ms** for TF-IDF and **8 ms** for qualification. The TF-IDF index took about **35 ms** to build. The timing excludes file loading and JSON rendering. Qualification performs more work than lexical ranking and makes zero external model calls. An LLM-per-company approach at 477 profiles would require up to 477 model judgments per query. No LLM latency, price or accuracy benchmark was run.
-
-| Intent | Qualified | Needs review |
+| Method | Macro judged-only nDCG@5 | Median query latency |
 | --- | ---: | ---: |
-| Logistics in Romania | 4 | 2 |
-| Public software, over 1,000 employees | 10 | 1 |
-| Food and beverage manufacturers in France | 20 | 0 |
-| Cosmetics packaging suppliers | 20 | 6 |
-| US construction, revenue over USD 50M | 20 | 0 |
-| Pharmaceutical companies in Switzerland | 34 | 0 |
-| European B2B HR SaaS | 50 | 0 |
-| Clean energy startups | 20 | 45 |
-| Fast-growing European fintech | 0 | 8 |
-| Commerce platform users | 0 | 47 |
-| Scandinavian renewable equipment manufacturers | 41 | 12 |
-| EV battery component suppliers | 24 | 18 |
+| TF-IDF cosine | 0.504 | 0.25 ms |
+| Dense cosine only | 0.650 | 6.35 ms |
+| Exhaustive rules | 0.995 | 7.87 ms |
+| Hybrid | 0.956 | 11.89 ms |
+
+The evaluator calculates nDCG@5 on the judged subset, and all 60 top-five slots for each method were judged. The comparison is a development diagnostic because the same query families shaped the rules. The hybrid improves on naive dense similarity in this pool. Exhaustive rules score higher here, and some rankings also depend on the ordering of tied profiles in the supplied file. No grade-2 profile qualified by exhaustive rules was lost at the configured shortlist size in this labeled subset. Full-catalog recall remains unmeasured. For the clean-energy query the hybrid returned 18 qualified profiles versus 20 from exhaustive rules, so the shortlist does discard some qualified profiles.
+
+Latency includes ranking over the loaded catalog and excludes startup and JSON serialization. Each query was run 5 times. A warm model and cached-vector startup took about 1.1 seconds. The system makes zero external model calls after setup. A literal LLM-per-profile baseline could make up to 477 model calls per query on this file. The project does not claim a measured latency, cost or accuracy comparison against an LLM.
+
+| Intent | Shortlisted | Qualified | Needs review |
+| --- | ---: | ---: | ---: |
+| Logistics in Romania | 26 | 4 | 2 |
+| Public software, over 1,000 employees | 36 | 10 | 1 |
+| Food and beverage manufacturers in France | 40 | 20 | 0 |
+| Cosmetics packaging suppliers | 100 | 20 | 4 |
+| US construction, revenue over USD 50M | 55 | 20 | 0 |
+| Pharmaceutical companies in Switzerland | 43 | 34 | 0 |
+| European B2B HR SaaS | 100 | 50 | 0 |
+| Clean energy startups | 100 | 18 | 36 |
+| Fast-growing European fintech | 100 | 0 | 7 |
+| Commerce platform users | 100 | 0 | 28 |
+| Scandinavian renewable equipment manufacturers | 84 | 39 | 14 |
+| EV battery component suppliers | 100 | 24 | 18 |
 
 ## 3. Error analysis
+
+- **Cosmetics packaging role check.** In a controlled two-profile example, a cosmetics brand that buys packaging scored 0.800 by cosine similarity, ahead of the glass bottle manufacturer at 0.664. The hybrid qualified the manufacturer and excluded the buyer. The test suite also covers this role direction with fixed cosine scores to keep the regression independent of the model cache.
 
 - **Brasov Industrial Portfolio, profile 21.** Qualified for Romanian logistics based on its warehousing evidence. Its profile emphasizes providing logistics facilities and leasing space. If the user expects a firm that physically handles and transports goods for customers, it is a borderline inclusion. A distinction between facility operator, landlord and transport provider would improve this query.
 - **Leidos and Booz Allen, profiles 280 and 281.** Qualified under the software-services policy. The manual judgments grade them as partial because both profiles have broader systems integration or consulting activities and give limited evidence that software is the primary business. A stronger policy would check whether development is core to the profile, or ask whether services businesses are in scope when a product focus matters.
 - **Phin and Folio, profiles 56 and 58.** Both are review candidates. Phin aggregates existing financial institutions and Folio uses a partner bank's infrastructure. The strength of the competition claim is debatable, and neither profile provides quantified growth. Time-stamped metrics and evidence about financial products would materially change this assessment.
-- **EasyKassa, profile 48.** Still appears in commerce review because it develops e-commerce technology and the profile mentions the sector. The profile describes a software and payments provider. A subject-aware check for merchant versus vendor would reduce these false leads.
+- **EasyKassa, profile 48.** Still appears in commerce review because it develops e-commerce technology and the profile mentions the sector. The profile describes a software and payments provider. The dense baseline ranks it third, while the hybrid leaves it outside qualified results. A subject-aware check for merchant versus vendor could remove false leads from the review list too.
 - **The Home Depot, profile 217.** The catalog supports that it sells online, but it gives no provider or platform stack. This is an example where review carries useful information. Confirming platform use would require an additional technology field or external enrichment.
 - **E-Lyte, profile 331.** Makes battery electrolytes but stays in review because the profile ties them to battery chemistry and energy storage without making electric vehicle applicability explicit. This is a potential false negative for a buyer willing to consider suppliers with plausible adjacent applications.
 - **RJETech, profiles 339 and 348.** Both are surfaced because one lacks a website and the source records identify different legal names. The shared operational name warrants an entity-resolution check before a reviewer counts them as distinct suppliers.
 
 ## 4. Scaling to 100,000 candidates per query
 
-Today the engine normalizes the catalog once per batch, applies cheap typed checks before text checks, then sorts surviving candidates. For a service, move normalization into ingestion and index country, listing status and numeric fields. Store searchable fields separately so offerings, industry and descriptions can be queried and weighted independently. Use a fielded lexical index and synonyms to generate a high-recall shortlist for the remaining business criteria. Evaluate candidate recall before turning retrieval into a hard gate, particularly for the supplier queries. Use a bounded top-k priority queue after deduplication when only the first results are needed.
+Today profile vectors are cached and a bounded heap selects the top eligible profiles after exact cosine scoring. The in-memory matrix still scales linearly with corpus size. At 100,000 candidates, build a vector index that supports metadata filters for country, listing status and numeric fields. Combine vector retrieval with a fielded lexical index for exact product names and codes, then qualify only the union of the shortlist. Measure candidate recall and latency while varying the shortlist size. In particular, track losses for supply-chain queries where a specialized component may be described with rare terms.
 
 Reserve a model-based cross-encoder or batched LLM review for ambiguous shortlisted candidates after measuring its incremental quality and cost. Pass the criteria and supporting passages and require evidence per criterion. Cache normalized intents and checks by catalog version and report the percentage of queries and candidates that need the model. A larger, independently judged sample of unseen queries would guide these choices.
 

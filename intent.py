@@ -51,7 +51,8 @@ FORMS = tuple((topic, re.compile(pattern)) for topic, pattern in (
     ('logistics', rf'(?:logistics?|freight|freight forwarding) (?:companies|firms|providers) in {PLACE}'),
     ('software', rf'(?:public(?:ly traded)?|listed) software (?:companies|firms) with {ABOVE} (?P<employees_over>{AMOUNT}) employees'),
     ('food', rf'food and beverage (?:manufacturers|producers) in {PLACE}'),
-    ('packaging', r'(?:companies that (?:could |can )?supply packaging materials for|packaging (?:materials )?suppliers for) (?:a )?(?:direct-to-consumer|dtc) cosmetics brands?'),
+    ('packaging', r'(?:companies (?:that (?:could |can )?supply|supplying)|suppliers of) packaging(?: materials)? for (?:a )?(?:(?:direct-to-consumer|dtc) )?(?:cosmetics?|beauty|skincare) (?:brands?|companies)'),
+    ('packaging', r'packaging(?: materials)? (?:suppliers|manufacturers|vendors) for (?:a )?(?:(?:direct-to-consumer|dtc) )?(?:cosmetics?|beauty|skincare) (?:brands?|companies)'),
     ('construction', rf'construction (?:companies|firms) in {PLACE} with (?:annual )?revenue {ABOVE} (?:usd )?\$?(?P<revenue>{AMOUNT})(?: ?(?P<scale>million|billion|m|b))?(?: usd)?'),
     ('pharma', rf'(?:pharmaceutical|pharma) (?:companies|firms) in {PLACE}'),
     ('hr_saas', rf'b2b saas (?:companies|firms) (?:providing|offering) hr (?:solutions|software) in {PLACE}'),
@@ -64,8 +65,8 @@ FORMS = tuple((topic, re.compile(pattern)) for topic, pattern in (
 
 
 def parse_query(query: str) -> Intent:
-    normalized = ' '.join(query.casefold().replace('–', '-').split()).rstrip('.?!')
-    normalized = re.sub(r'^(?:please )?(?:find|show me|list) ', '', normalized)
+    normalized = ' '.join(query.casefold().replace('–', '-').replace('’', "'").split()).rstrip('.?!')
+    normalized = re.sub(r"^(?:please )?(?:find(?: me)?|show me|list|i need|i'm looking for|we need) ", '', normalized)
     for topic, pattern in FORMS:
         match = pattern.fullmatch(normalized)
         if match is None:

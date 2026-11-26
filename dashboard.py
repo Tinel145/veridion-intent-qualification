@@ -9,7 +9,7 @@ from threading import Timer
 
 from catalog import load_companies
 from intent import UnsupportedQuery, parse_query
-from solution import qualify, queries_from
+from solution import SearchEngine, queries_from
 
 
 ROOT = Path(__file__).resolve().parent
@@ -22,8 +22,10 @@ PAGE_ASSETS = {
 
 
 class DashboardServer(ThreadingHTTPServer):
-    def __init__(self, address, companies, examples):
-        self.companies = companies
+    allow_reuse_address = False
+
+    def __init__(self, address, engine, examples):
+        self.engine = engine
         self.examples = examples
         super().__init__(address, DashboardHandler)
 
@@ -76,7 +78,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
         except UnsupportedQuery:
             self.send_json(422, {'error': 'This query cannot be interpreted. Try an example or adapt its wording.'})
             return
-        results = qualify(self.server.companies, intent, limit=len(self.server.companies))
+        results = self.server.engine.search(query.strip(), len(self.server.engine.companies), intent)
         self.send_json(200, {'query': query.strip(), **results})
 
 
@@ -85,13 +87,19 @@ def main():
     parser.add_argument('--data', type=Path, default=ROOT / 'companies.jsonl')
     parser.add_argument('--port', type=int, default=8765)
     parser.add_argument('--no-browser', action='store_true')
+    parser.add_argument('--mode', choices=('hybrid', 'rules'), default='hybrid')
+    parser.add_argument('--candidate-limit', type=int, default=100)
     args = parser.parse_args()
     if not 0 <= args.port <= 65535:
         parser.error('--port must be between 0 and 65535')
+    if args.candidate_limit < 1:
+        parser.error('--candidate-limit must be at least 1')
     try:
         companies = list(load_companies(args.data))
         examples = queries_from(ROOT / 'queries.txt')
-        server = DashboardServer(('127.0.0.1', args.port), companies, examples)
+        print(f'Loading {args.mode} search for {len(companies)} profiles...', flush=True)
+        engine = SearchEngine(companies, args.mode, args.candidate_limit)
+        server = DashboardServer(('127.0.0.1', args.port), engine, examples)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     with server:

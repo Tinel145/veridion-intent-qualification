@@ -7,11 +7,13 @@ import math
 import operator
 import re
 import sys
+from heapq import nsmallest
 from pathlib import Path
 
 from catalog import load_companies
 from criteria import POLICIES
 from intent import parse_query
+from semantic import MODEL, DenseIndex
 
 
 COMPARISONS = {'>': operator.gt, '<': operator.lt}
@@ -59,10 +61,15 @@ def evidence_for(company, rule):
         if 'industry' in rule.strong_fields or 'industry' in rule.weak_fields:
             if strength == 1:
                 fields = (*fields, 'secondary_industry')
-        pattern = (rule.direct_pattern or rule.pattern) if strength == 2 else rule.pattern
         for field in fields:
             if any(hit[1] == field for hit in found):
                 continue
+            pattern = rule.pattern
+            if strength == 2:
+                if field == 'description' and rule.description_direct is not None:
+                    pattern = rule.description_direct
+                elif rule.direct_pattern is not None:
+                    pattern = rule.direct_pattern
             for snippet in company.fields[field]:
                 match = next((hit for hit in pattern.finditer(snippet)
                               if not NEGATION.search(snippet[max(0, hit.start() - 36):hit.start()])), None)
@@ -73,10 +80,7 @@ def evidence_for(company, rule):
     return found[:2]
 
 
-def evaluate_company(company, intent, rules):
-    checks = structured_checks(company, intent)
-    if checks is None:
-        return None
+def evaluate_company(company, rules, checks):
     structured, review = checks
     details = []
     strengths = []
@@ -109,16 +113,25 @@ def evaluate_company(company, intent, rules):
     }
 
 
-def qualify(companies, intent, limit):
+def qualify(companies, intent, limit, semantic_scores=None, candidate_limit=100):
     rules = POLICIES[intent.topic]
+    eligible = [(company, checks) for company in companies
+                if (checks := structured_checks(company, intent)) is not None]
+    candidates = eligible
+    if semantic_scores is not None:
+        candidates = nsmallest(
+            candidate_limit, eligible, key=lambda item: (-semantic_scores[item[0].id], item[0].id)
+        )
+
     ranked = []
-    scanned = 0
-    for company in companies:
-        scanned += 1
-        decision = evaluate_company(company, intent, rules)
+    for company, checks in candidates:
+        decision = evaluate_company(company, rules, checks)
         if decision is not None:
             score, result = decision
-            ranked.append((score, company, result))
+            similarity = semantic_scores[company.id] if semantic_scores is not None else 0
+            if semantic_scores is not None:
+                result['semantic_similarity'] = round(similarity, 4)
+            ranked.append(((*score, similarity), company, result))
 
     ranked.sort(key=lambda entry: (
         bool(entry[2]['review_reasons']), *(-value for value in entry[0]), entry[1].id,
@@ -137,10 +150,29 @@ def qualify(companies, intent, limit):
             'public': intent.public,
             'numeric_filters': [dataclasses.asdict(rule) for rule in intent.numbers],
         },
-        'profiles_scanned': scanned,
+        'profiles_scanned': len(companies),
+        'retrieval': {
+            'mode': 'hybrid' if semantic_scores is not None else 'rules',
+            'model': MODEL if semantic_scores is not None else None,
+            'eligible_profiles': len(eligible),
+            'shortlisted_profiles': len(candidates),
+        },
         'qualified_count': len(qualified), 'needs_review_count': len(review),
         'qualified': qualified[:limit], 'needs_review': review[:limit],
     }
+
+
+class SearchEngine:
+    def __init__(self, companies, mode='hybrid', candidate_limit=100):
+        self.companies = companies
+        self.index = DenseIndex(companies) if mode == 'hybrid' else None
+        self.candidate_limit = candidate_limit
+
+    def search(self, query, limit, intent=None):
+        if intent is None:
+            intent = parse_query(query)
+        scores = self.index.scores(query) if self.index is not None else None
+        return qualify(self.companies, intent, limit, scores, self.candidate_limit)
 
 
 def queries_from(path):
@@ -156,9 +188,11 @@ def main():
     source.add_argument('--queries', type=Path, help='UTF-8 file with one query per line')
     parser.add_argument('--limit', type=int, default=10, help='Maximum results in each group')
     parser.add_argument('--output', type=Path, help='Write JSON to this file')
+    parser.add_argument('--mode', choices=('hybrid', 'rules'), default='hybrid')
+    parser.add_argument('--candidate-limit', type=int, default=100)
     args = parser.parse_args()
-    if args.limit < 1:
-        parser.error('--limit must be at least 1')
+    if args.limit < 1 or args.candidate_limit < 1:
+        parser.error('--limit and --candidate-limit must be at least 1')
     try:
         if args.output and args.output.resolve() == args.data.resolve():
             raise ValueError('--output must differ from the company dataset')
@@ -167,7 +201,8 @@ def main():
             raise ValueError('At least one query is required')
         intents = [(query, parse_query(query)) for query in queries]
         companies = list(load_companies(args.data))
-        results = [{'query': query, **qualify(companies, intent, args.limit)}
+        engine = SearchEngine(companies, args.mode, args.candidate_limit)
+        results = [{'query': query, **engine.search(query, args.limit, intent)}
                    for query, intent in intents]
         output = results[0] if args.query is not None else results
         serialized = json.dumps(output, indent=2, ensure_ascii=False) + '\n'

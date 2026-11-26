@@ -1,34 +1,38 @@
 # Company Intent Qualification
 
-An offline, evidence-based company ranker for the Veridion ML Engineer Intern challenge. It compiles supported English queries into structured filters and business criteria, then returns qualified companies and candidates requiring review. Each result shows which profile fields support its classification.
+A hybrid company ranker for the Veridion ML Engineer Intern challenge. A local embedding model retrieves candidates by meaning. Structured filters and profile evidence determine whether a company satisfies the request.
 
 ## Run locally
 
-Use Python 3.10 or later. Place the challenge's `companies.jsonl` beside `solution.py`, or supply its path with `--data`. The project uses only the Python standard library.
+Place the challenge's `companies.jsonl` beside `solution.py`, or pass its path with `--data`. The commands below use Windows PowerShell. The project was tested with Python 3.14.
 
 ```powershell
-python solution.py --query "Logistics companies in Romania"
-python solution.py --queries queries.txt --limit 477 --output results.json
-python evaluate.py --output evaluation.json
-python -m unittest -v
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe dashboard.py
 ```
 
-Use `--limit` to control the number of returned entries per group. The counts still describe all matches after deduplication. A single query returns an object and batch mode returns one object per query. The shipped results cover all 12 challenge examples. Unsupported formulations return an explicit error. See `queries.txt` for supported forms.
+The dashboard opens at http://127.0.0.1:8765/. Choose an example or try “Companies supplying packaging for cosmetics brands.” Expand a company to inspect its evidence, filter by group, or export the result as JSON.
 
-## Open the web dashboard
+The first hybrid run downloads the public BGE model and encodes the company catalog. Subsequent runs reuse the index from `.model-cache`. Company profiles are processed locally. Use Ctrl+C to stop the server or `--port 8766` if the default port is occupied.
+
+## CLI and evaluation
 
 ```powershell
-python dashboard.py
+.\.venv\Scripts\python.exe solution.py --query "Companies supplying packaging for cosmetics brands"
+.\.venv\Scripts\python.exe solution.py --queries queries.txt --limit 477 --output results.json
+.\.venv\Scripts\python.exe evaluate.py --output evaluation.json
+.\.venv\Scripts\python.exe -m unittest -v
 ```
 
-The browser opens at http://127.0.0.1:8765/. Choose a challenge example or enter a supported query in English. Expand a company to inspect its evidence, use the filters to focus on qualified or review candidates, and export the current result as JSON. Press Ctrl+C in the terminal to stop the server.
-
-Use `--port 8766` if the default port is already occupied. The `--no-browser` flag starts only the server. The dashboard supports `--data` for an alternate JSONL path.
+By default the engine checks up to 100 semantically ranked candidates per query after applying structured constraints. `--candidate-limit` adjusts this bound. Use `--mode rules` with either entry point for full-catalog evidence qualification without installing the model.
 
 ## Interpret the results
 
-- `qualified` contains candidates with positive catalog evidence for each requirement under the documented policy.
-- `needs_review` contains plausible candidates with missing or partial evidence. For example, an online merchant can appear here if its platform is unspecified.
-- `profile_id` is the one-based source line in the supplied catalog. Review excerpts refer to the dataset snapshot and can be traced back to that line.
+- `qualified` contains candidates with direct evidence for each requirement under the policy.
+- `needs_review` contains candidates with missing or partial evidence. An online merchant can appear here if its platform is unspecified.
+- `semantic_similarity` is cosine similarity for retrieval. Treat it as a ranking signal. The criterion excerpts explain the qualification decision.
+- `retrieval` reports the search mode and how many profiles survive the filters and make the shortlist.
+- `profile_id` is the one-based source line in the catalog.
 
-[WRITEUP.md](WRITEUP.md) explains the design, development evaluation, failure cases, and scaling. [results.json](results.json) contains the full batch output. [evaluation.json](evaluation.json) contains the measured comparison and per-query rankings. [judgments.csv](judgments.csv) contains the profile-level relevance judgments used in that comparison.
+The query parser supports the 12 intent families in `queries.txt` and variations in wording, location and numeric thresholds. Unsupported formulations return an explicit error. [WRITEUP.md](WRITEUP.md) explains the architecture, results, failure cases and scaling. [results.json](results.json) contains all 12 batch results. [evaluation.json](evaluation.json) and [judgments.csv](judgments.csv) contain the benchmark and its relevance judgments.

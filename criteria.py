@@ -15,11 +15,13 @@ class Rule:
     strong_fields: tuple[str, ...]
     weak_fields: tuple[str, ...]
     direct_pattern: re.Pattern | None
+    description_direct: re.Pattern | None
 
 
-def rule(label, pattern, strong=('offering',), weak=('description', 'market'), direct=None):
+def rule(label, pattern, strong=('offering',), weak=('description', 'market'), direct=None, description_direct=None):
     return Rule(label, re.compile(pattern, re.IGNORECASE), strong, weak,
-                re.compile(direct, re.IGNORECASE) if direct else None)
+                re.compile(direct, re.IGNORECASE) if direct else None,
+                re.compile(description_direct, re.IGNORECASE) if description_direct else None)
 
 
 def nearby(first, second, distance=52):
@@ -30,7 +32,7 @@ def nearby(first, second, distance=52):
 FREIGHT = r'freight forwarding|freight rail transport|road freight|cargo handling|customs brokerage|warehousing|parcel delivery|courier services|third.party logistics'
 GENERAL_LOGISTICS = r'logistics services|logistics and storage services'
 SOFTWARE = r'software (?:development|publishers?|products?|platforms?|services|solutions?)|saas'
-MAKE = r'manufactur\w*|produc\w*|fabricat\w*'
+MAKE = r'manufactur\w*|produc(?:e[sd]?|ing|tion|ers?)|fabricat\w*'
 SUPPLY = r'suppl(?:y|ies|ier|iers|ying)|distribut\w*|wholesal\w*'
 MAKE_OR_SUPPLY = rf'{MAKE}|{SUPPLY}'
 FOOD = r'food|beverages?|dairy|cheese|chocolate|bakery|beer|wine|juice|cereals?|meals?|yog[hu]*rt|soft drinks?|bread|confectionery|bottled water'
@@ -66,7 +68,17 @@ POLICIES = {
         rule('Food or beverage manufacturing', rf'{nearby(FOOD, MAKE)}|\b(?:311[0-9]*|3121[0-9]*)\b', ('offering', 'industry'), ('description',)),
     ),
     'packaging': (
-        rule('Packaging production or supply', nearby(PACK, rf'{MAKE_OR_SUPPLY}|export\w*|solutions?|packaging materials'), ('offering', 'description'), ('industry',)),
+        rule('Packaging production or supply', nearby(PACK, rf'{MAKE_OR_SUPPLY}|export\w*|solutions?|packaging materials'),
+             ('offering', 'description'), ('industry',),
+             description_direct=(
+                 r'\b(?:a|an) (?:[a-z-]+ ){0,2}packaging (?:company|supplier|manufacturer)\b|'
+                 r'\b(?:manufactur(?:e[sd]?|ing)|produc(?:e[sd]?|ing)|suppl(?:y|ies|ying)|'
+                 r'distribut(?:e[sd]?|ing)|provid(?:e[sd]?|ing)|offers?) '
+                 r'(?:custom(?:ized)? |cosmetics? |glass |plastic |eco-friendly |beauty |'
+                 r'protective |[a-z]+-based |a range of ){0,4}'
+                 rf'(?:{PACK})\b|'
+                 rf'{nearby(PACK, r"manufacturing|production|distribution|wholesale", 35)}'
+             )),
         rule('Cosmetics or personal care application', rf'{nearby(PACK, COSMETICS, 70)}|\b(?:{COSMETICS})\b', ('offering', 'market'), ('description',)),
     ),
     'construction': (

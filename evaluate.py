@@ -13,6 +13,7 @@ from time import perf_counter
 from catalog import load_companies
 from intent import parse_query
 from solution import qualify, queries_from
+from semantic import DenseIndex, dense_ranking
 
 
 STOPWORDS = set('a an and are as at be by for from in is of on or that the to using with'.split())
@@ -87,31 +88,49 @@ def ranking_metrics(ranking, labels, k=5):
     }
 
 
-def evaluate(companies, queries, labels, repetitions):
+def evaluate(companies, queries, labels, repetitions, candidate_limit=100):
     start = perf_counter()
-    baseline = Tfidf(companies)
-    baseline_build_ms = (perf_counter() - start) * 1_000
+    index = DenseIndex(companies)
+    initialization_ms = (perf_counter() - start) * 1_000
+    tfidf = Tfidf(companies)
+    modes = ('tfidf', 'dense', 'rules', 'hybrid')
+    times = {mode: [] for mode in modes}
     results = []
-    qualification_times = []
-    baseline_times = []
+
+    def profile_ids(result):
+        return [item['profile_id'] for item in result['qualified'] + result['needs_review']]
+
     for query in queries:
         intent = parse_query(query)
         for _ in range(repetitions):
             start = perf_counter()
-            result = qualify(companies, intent, limit=len(companies))
-            qualification_times.append((perf_counter() - start) * 1_000)
+            lexical = tfidf.rank(query)
+            times['tfidf'].append((perf_counter() - start) * 1_000)
             start = perf_counter()
-            raw = baseline.rank(query)
-            baseline_times.append((perf_counter() - start) * 1_000)
-        ranked = [item['profile_id'] for item in result['qualified'] + result['needs_review']]
+            dense = dense_ranking(companies, index.scores(query))
+            times['dense'].append((perf_counter() - start) * 1_000)
+            start = perf_counter()
+            rules = qualify(companies, intent, limit=len(companies))
+            times['rules'].append((perf_counter() - start) * 1_000)
+            start = perf_counter()
+            hybrid = qualify(companies, intent, len(companies), index.scores(query), candidate_limit)
+            times['hybrid'].append((perf_counter() - start) * 1_000)
+
         topic_labels = labels.get(intent.topic, {})
+        rankings = dict(zip(modes, (lexical, dense, profile_ids(rules), profile_ids(hybrid))))
+        positives = {profile_id for profile_id, grade in topic_labels.items() if grade == 2}
+        rules_qualified = {profile['profile_id'] for profile in rules['qualified']}
+        hybrid_qualified = {profile['profile_id'] for profile in hybrid['qualified']}
         results.append({
             'topic': intent.topic,
             'judgments': len(topic_labels),
-            'qualified': result['qualified_count'],
-            'needs_review': result['needs_review_count'],
-            'tfidf': ranking_metrics(raw, topic_labels),
-            'qualification': ranking_metrics(ranked, topic_labels),
+            'qualified': hybrid['qualified_count'],
+            'needs_review': hybrid['needs_review_count'],
+            'retrieval': hybrid['retrieval'],
+            'judged_qualified_ids_lost_after_shortlisting': sorted(
+                positives & (rules_qualified - hybrid_qualified)
+            ),
+            **{mode: ranking_metrics(rankings[mode], topic_labels) for mode in modes},
         })
 
     def macro_average(system):
@@ -123,12 +142,12 @@ def evaluate(companies, queries, labels, repetitions):
         'profiles': len(companies),
         'labeled_pairs': sum(row['judgments'] for row in results),
         'median_query_ms_loaded_catalog': {
-            'tfidf': round(statistics.median(baseline_times), 3),
-            'qualification': round(statistics.median(qualification_times), 3),
+            mode: round(statistics.median(samples), 3) for mode, samples in times.items()
         },
-        'tfidf_index_build_ms': round(baseline_build_ms, 3),
+        'semantic_index_initialization_ms': round(initialization_ms, 3),
+        'candidate_limit': candidate_limit,
         'repetitions_per_query': repetitions,
-        'macro_judged_only_ndcg_at_5': {name: macro_average(name) for name in ('tfidf', 'qualification')},
+        'macro_judged_only_ndcg_at_5': {name: macro_average(name) for name in modes},
         'queries': results,
     }
 
@@ -138,16 +157,18 @@ def main():
     parser.add_argument('--data', type=Path, default=Path(__file__).with_name('companies.jsonl'))
     parser.add_argument('--queries', type=Path, default=Path(__file__).with_name('queries.txt'))
     parser.add_argument('--labels', type=Path, default=Path(__file__).with_name('judgments.csv'))
-    parser.add_argument('--repetitions', type=int, default=20)
+    parser.add_argument('--repetitions', type=int, default=5)
+    parser.add_argument('--candidate-limit', type=int, default=100)
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
-    if args.repetitions < 1:
-        parser.error('--repetitions must be positive')
+    if args.repetitions < 1 or args.candidate_limit < 1:
+        parser.error('--repetitions and --candidate-limit must be positive')
     try:
         queries = queries_from(args.queries)
         if not queries:
             raise ValueError('At least one query is required')
-        report = evaluate(list(load_companies(args.data)), queries, judgments(args.labels), args.repetitions)
+        report = evaluate(list(load_companies(args.data)), queries, judgments(args.labels),
+                          args.repetitions, args.candidate_limit)
         content = json.dumps(report, indent=2) + '\n'
         if args.output:
             args.output.write_text(content, encoding='utf-8')

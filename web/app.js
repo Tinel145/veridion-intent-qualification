@@ -39,6 +39,9 @@ function renderCompany(profile, group) {
   entry.addEventListener("toggle", () => {
     if (!entry.open || entry.children.length > 1) return;
     const details = node("div", "details");
+    if (typeof profile.semantic_similarity === "number") {
+      details.append(node("p", "hint", "Retrieval cosine similarity: " + profile.semantic_similarity.toFixed(3)));
+    }
     appendList(details, "Reasons to review", profile.review_reasons);
     appendList(details, "Structured evidence", profile.structured_evidence);
     details.append(node("h3", "", "Business criteria"));
@@ -94,6 +97,10 @@ function showResults(result) {
   document.getElementById("qualified-count").textContent = number.format(result.qualified_count);
   document.getElementById("review-count").textContent = number.format(result.needs_review_count);
   document.getElementById("active-query").textContent = result.query;
+  const retrieval = result.retrieval;
+  document.getElementById("retrieval-status").textContent = retrieval.mode === "hybrid"
+    ? "Semantic retrieval · " + number.format(retrieval.shortlisted_profiles) + " candidates checked for evidence"
+    : "Rules mode · " + number.format(retrieval.shortlisted_profiles) + " candidates checked for evidence";
   download.disabled = false;
   renderList();
 }

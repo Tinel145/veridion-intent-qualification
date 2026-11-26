@@ -1,1 +1,1 @@
-# Python 3.10+ standard library only.
+fastembed==0.9.1

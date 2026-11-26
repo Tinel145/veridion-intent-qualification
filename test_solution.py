@@ -45,11 +45,14 @@ class QualificationTests(unittest.TestCase):
     def test_supplier_and_buyer_are_different(self):
         manufacturer = normalize({'core_offerings': ['Cosmetic Packaging Manufacturing']}, 1)
         cosmetics_brand = normalize({'core_offerings': ['Cosmetic Products Manufacturing'],
-                                     'description': 'The company has attractive packaging.',
+                                     'description': 'The cosmetics brand buys packaging from outside suppliers.',
                                      'target_markets': ['Cosmetics']}, 2)
-        query = parse_query('Packaging suppliers for DTC cosmetics brands')
+        query = parse_query('Companies supplying packaging for cosmetics brands')
         result = qualify([manufacturer, cosmetics_brand], query, 10)
         self.assertEqual([item['profile_id'] for item in result['qualified']], [1])
+        hybrid = qualify([manufacturer, cosmetics_brand], query, 10, {1: .65, 2: .92}, 2)
+        self.assertEqual([item['profile_id'] for item in hybrid['qualified']], [1])
+        self.assertEqual(hybrid['needs_review'], [])
 
     def test_platform_use_requires_named_platform(self):
         merchant = normalize({'business_model': ['E-commerce'],

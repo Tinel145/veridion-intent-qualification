@@ -114,3 +114,50 @@ battery,356,1,Develops cathode chemistry but commercial supply evidence is uncle
 battery,369,2,Produces lithium battery cathode materials with automotive applications
 battery,377,0,EV charging infrastructure activity without evidence of manufacturing an upstream battery component
 battery,363,2,Manufactures separators with explicit electric vehicle applications
+logistics,9,0,Manufactures and distributes its own vehicles
+logistics,22,0,Sells intralogistics equipment rather than offering physical logistics services
+software,74,0,Private HR software company with 45 employees
+software,79,0,Private HR software company with 47 employees
+software,86,0,Private HR software company with unverified headcount
+software,139,0,Private research profile with unverified headcount
+food,389,2,French company producing sparkling beverages
+packaging,253,2,Offers glass packaging and containers for cosmetics and skincare
+packaging,254,2,Provides customized packaging for color cosmetics and personal care
+packaging,258,2,Manufactures custom cosmetic packaging including bottles and tubes
+packaging,260,2,Produces cosmetic packaging such as lipstick tubes and skincare bottles
+construction,33,2,US commercial construction firm with reported revenue above the threshold
+pharma,457,2,Swiss developer and commercializer of small molecule therapeutics
+pharma,471,2,Swiss company develops and manufactures pharmaceutical products
+hr_saas,78,2,British cloud HR management platform for businesses
+hr_saas,86,2,British cloud HR platform explicitly aimed at businesses
+hr_saas,109,2,Spanish provider of employer-facing HR software solutions
+hr_saas,110,1,HR product and consulting activities are stated but SaaS delivery is less explicit
+clean_energy,176,0,Founded in 1984
+clean_energy,205,1,Small solar company with unknown founding year
+clean_energy,207,2,Founded in 2021 with one employee and develops renewable power solutions
+clean_energy,214,2,Young small company commercializing floating wind and solar technology
+clean_energy,329,2,Young small company providing photovoltaic and energy storage systems
+clean_energy,350,1,Young battery materials company with unknown employee count and adjacent use
+clean_energy,373,0,Founded in 2016 and fails the date constraint
+clean_energy,441,0,Founded in 1984
+fintech,54,1,DeFi lending could substitute for banking services but growth is unknown
+fintech,57,1,Credit comparison depends on partner banks and growth is unspecified
+fintech,207,0,Computing and renewable technology provider
+fintech,285,0,IT consultancy serves banking clients rather than providing substitute banking products
+commerce,139,0,Machine learning research profile with no online merchant activity
+commerce,147,0,Provides model observability and quality assurance software
+commerce,224,1,Online retailer whose platform provider is unspecified
+commerce,235,1,Operates an online store but platform identity is absent
+commerce,242,1,Online apparel retailer with unspecified platform identity
+renewables,191,2,Produces and supplies renewable equipment in Denmark
+renewables,193,2,Danish control equipment developer with wind turbine components
+renewables,210,1,Solar equipment is offered but manufacturing responsibility is unclear
+renewables,419,1,Provides solar products and services but own production is unclear
+renewables,420,1,Turbine and panel role is ambiguous given the profile emphasis on solar projects
+renewables,429,1,Panel manufacturing is stated alongside building renovation and electricity generation
+renewables,430,2,Danish turbine component and control equipment business
+renewables,443,2,Swedish renewable equipment product manufacturer
+battery,333,2,Supplies solid electrolytes for next-generation batteries with automotive partners
+battery,349,2,Produces cathode materials and electric vehicle battery packs
+battery,375,2,Makes battery cells and supplies battery technologies for automotive uses
+battery,378,2,Manufactures lithium-ion cathode materials with electric vehicle applicability
