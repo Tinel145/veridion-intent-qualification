@@ -22,6 +22,7 @@ The first hybrid run downloads the public BGE model and encodes the company cata
 .\.venv\Scripts\python.exe solution.py --query "Companies supplying packaging for cosmetics brands"
 .\.venv\Scripts\python.exe solution.py --queries queries.txt --limit 477 --output results.json
 .\.venv\Scripts\python.exe evaluate.py --output evaluation.json
+.\.venv\Scripts\python.exe stress_test.py --output stress_results.json
 .\.venv\Scripts\python.exe -m unittest -v
 ```
 
@@ -36,3 +37,5 @@ By default the engine checks up to 100 semantically ranked candidates per query 
 - `profile_id` is the one-based source line in the catalog.
 
 The query parser supports the 12 intent families in `queries.txt` and variations in wording, location and numeric thresholds. Unsupported formulations return an explicit error. [WRITEUP.md](WRITEUP.md) explains the architecture, results, failure cases and scaling. [results.json](results.json) contains all 12 batch results. [evaluation.json](evaluation.json) and [judgments.csv](judgments.csv) contain the benchmark and its relevance judgments.
+
+The stress report records the new-query probes, controlled profile scenarios, and the 25/50/100 candidate sweep.

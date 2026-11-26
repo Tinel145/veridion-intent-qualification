@@ -55,6 +55,22 @@ Latency includes ranking over the loaded catalog and excludes startup and JSON s
 | Scandinavian renewable equipment manufacturers | 84 | 39 | 14 |
 | EV battery component suppliers | 100 | 24 | 18 |
 
+### Follow-up stress tests
+
+The follow-up checks use seven previously unused phrasings for existing intent families and nine synthetic profiles with expected outcomes specified before execution. Five phrasings mapped to the intended policy. The grammar rejected “Who makes food and drinks in France?” and “Which firms help cosmetics brands source their packaging?” All nine profile outcomes matched expectations. In the packaging scenario, dense similarity ranked the skincare buyer ahead of the bottle maker. Qualification accepted the bottle maker and a packaging distributor while excluding the buyer. The other scenarios check a strict employee threshold, missing headcount and the distinction between a Shopify merchant and an integration vendor.
+
+The sweep keeps the encoder, catalog and qualification rules fixed. It changes only the maximum shortlist size and compares against the qualified profiles from exhaustive rules. Counts are summed across the 12 original queries. The judged subset includes profiles labeled as supported matches that also qualify under exhaustive rules.
+
+| Shortlist limit | Candidates checked | Exhaustive qualifications retained | Judged qualifications retained |
+| ---: | ---: | ---: |
+| 25 | 300 | 155 / 241 (64.3%) | 72 / 89 (80.9%) |
+| 50 | 545 | 219 / 241 (90.9%) | 84 / 89 (94.4%) |
+| 100 | 884 | 239 / 241 (99.2%) | 89 / 89 (100%) |
+
+These results support retaining 100 as the default on this catalog. A limit of 50 checked 339 fewer candidates across the batch but omitted five supported matches that exhaustive rules qualified. The two losses at 100 came from the clean-energy query and were unjudged. The exhaustive reference measures agreement with the evidence policy. Catalog-wide recall remains unmeasured. The paraphrases test wording within known families, and the synthetic profiles are targeted regression cases.
+
+Reproduce the checks with the stress test command in the README. The JSON report records per-query losses and post-embedding timings separately from model inference.
+
 ## 3. Error analysis
 
 - **Cosmetics packaging role check.** In a controlled two-profile example, a cosmetics brand that buys packaging scored 0.800 by cosine similarity, ahead of the glass bottle manufacturer at 0.664. The hybrid qualified the manufacturer and excluded the buyer. The test suite also covers this role direction with fixed cosine scores to keep the regression independent of the model cache.
