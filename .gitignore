@@ -1,0 +1,5 @@
+companies.jsonl
+__pycache__/
+*.py[cod]
+.venv/
+.env

@@ -1,0 +1,352 @@
+{
+  "profiles": 477,
+  "labeled_pairs": 115,
+  "median_query_ms_loaded_catalog": {
+    "tfidf": 0.219,
+    "qualification": 8.321
+  },
+  "tfidf_index_build_ms": 34.162,
+  "repetitions_per_query": 20,
+  "macro_judged_only_ndcg_at_5": {
+    "tfidf": 0.5043,
+    "qualification": 0.9946
+  },
+  "queries": [
+    {
+      "topic": "logistics",
+      "judgments": 11,
+      "qualified": 4,
+      "needs_review": 2,
+      "tfidf": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          12,
+          8,
+          4,
+          14,
+          3
+        ],
+        "judged_only_ndcg_at_5": 0.0
+      },
+      "qualification": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          7,
+          11,
+          16,
+          21,
+          6
+        ],
+        "judged_only_ndcg_at_5": 1.0
+      }
+    },
+    {
+      "topic": "software",
+      "judgments": 10,
+      "qualified": 10,
+      "needs_review": 1,
+      "tfidf": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          114,
+          68,
+          83,
+          65,
+          80
+        ],
+        "judged_only_ndcg_at_5": 0.0
+      },
+      "qualification": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          268,
+          280,
+          281,
+          283,
+          286
+        ],
+        "judged_only_ndcg_at_5": 0.9355
+      }
+    },
+    {
+      "topic": "food",
+      "judgments": 9,
+      "qualified": 20,
+      "needs_review": 0,
+      "tfidf": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          387,
+          400,
+          386,
+          394,
+          381
+        ],
+        "judged_only_ndcg_at_5": 1.0
+      },
+      "qualification": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          381,
+          382,
+          383,
+          384,
+          385
+        ],
+        "judged_only_ndcg_at_5": 1.0
+      }
+    },
+    {
+      "topic": "packaging",
+      "judgments": 10,
+      "qualified": 20,
+      "needs_review": 6,
+      "tfidf": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          255,
+          266,
+          264,
+          263,
+          251
+        ],
+        "judged_only_ndcg_at_5": 1.0
+      },
+      "qualification": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          248,
+          249,
+          250,
+          251,
+          252
+        ],
+        "judged_only_ndcg_at_5": 1.0
+      }
+    },
+    {
+      "topic": "construction",
+      "judgments": 10,
+      "qualified": 20,
+      "needs_review": 0,
+      "tfidf": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          461,
+          35,
+          39,
+          44,
+          264
+        ],
+        "judged_only_ndcg_at_5": 0.5296
+      },
+      "qualification": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "judged_only_ndcg_at_5": 1.0
+      }
+    },
+    {
+      "topic": "pharma",
+      "judgments": 9,
+      "qualified": 34,
+      "needs_review": 0,
+      "tfidf": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          450,
+          452,
+          454,
+          477,
+          455
+        ],
+        "judged_only_ndcg_at_5": 1.0
+      },
+      "qualification": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          444,
+          445,
+          448,
+          449,
+          450
+        ],
+        "judged_only_ndcg_at_5": 1.0
+      }
+    },
+    {
+      "topic": "hr_saas",
+      "judgments": 9,
+      "qualified": 50,
+      "needs_review": 0,
+      "tfidf": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          89,
+          108,
+          73,
+          70,
+          72
+        ],
+        "judged_only_ndcg_at_5": 1.0
+      },
+      "qualification": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          113,
+          65,
+          66,
+          69,
+          70
+        ],
+        "judged_only_ndcg_at_5": 1.0
+      }
+    },
+    {
+      "topic": "clean_energy",
+      "judgments": 10,
+      "qualified": 20,
+      "needs_review": 45,
+      "tfidf": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          108,
+          203,
+          414,
+          180,
+          416
+        ],
+        "judged_only_ndcg_at_5": 0.1279
+      },
+      "qualification": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          173,
+          186,
+          187,
+          190,
+          200
+        ],
+        "judged_only_ndcg_at_5": 1.0
+      }
+    },
+    {
+      "topic": "fintech",
+      "judgments": 8,
+      "qualified": 0,
+      "needs_review": 8,
+      "tfidf": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          383,
+          311,
+          63,
+          382,
+          46
+        ],
+        "judged_only_ndcg_at_5": 0.3008
+      },
+      "qualification": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          56,
+          58,
+          55,
+          63,
+          46
+        ],
+        "judged_only_ndcg_at_5": 1.0
+      }
+    },
+    {
+      "topic": "commerce",
+      "judgments": 8,
+      "qualified": 0,
+      "needs_review": 47,
+      "tfidf": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          48,
+          289,
+          218,
+          217,
+          276
+        ],
+        "judged_only_ndcg_at_5": 0.3156
+      },
+      "qualification": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          215,
+          216,
+          217,
+          218,
+          220
+        ],
+        "judged_only_ndcg_at_5": 1.0
+      }
+    },
+    {
+      "topic": "renewables",
+      "judgments": 10,
+      "qualified": 41,
+      "needs_review": 12,
+      "tfidf": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          438,
+          204,
+          167,
+          185,
+          176
+        ],
+        "judged_only_ndcg_at_5": 0.2591
+      },
+      "qualification": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          165,
+          171,
+          173,
+          181,
+          182
+        ],
+        "judged_only_ndcg_at_5": 1.0
+      }
+    },
+    {
+      "topic": "battery",
+      "judgments": 11,
+      "qualified": 24,
+      "needs_review": 18,
+      "tfidf": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          377,
+          356,
+          348,
+          369,
+          337
+        ],
+        "judged_only_ndcg_at_5": 0.5182
+      },
+      "qualification": {
+        "judged_in_top_5": 5,
+        "top_5_ids": [
+          338,
+          339,
+          340,
+          345,
+          346
+        ],
+        "judged_only_ndcg_at_5": 1.0
+      }
+    }
+  ]
+}

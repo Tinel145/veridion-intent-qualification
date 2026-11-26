@@ -1,0 +1,116 @@
+topic,profile_id,grade,rationale
+logistics,7,2,Romanian rail freight offering and transport operations
+logistics,11,2,Romanian port with cargo handling and transit logistics offerings
+logistics,16,2,Romanian postal and parcel delivery operations
+logistics,21,1,Warehousing solutions are listed but the profile emphasizes facilities and leasing
+logistics,6,1,Fuel business has a logistics offering with unclear third-party scope
+logistics,17,1,Fuel distributor lists logistics and storage but scope is ambiguous
+logistics,12,0,Oilseed processing and commodity distribution describe its own business
+logistics,8,0,Truck sales and service rather than logistics operations
+logistics,4,0,Real estate profile focused on premises and advisory
+logistics,14,0,Wholesale grocery profile with own distribution activity
+logistics,3,0,Petroleum refining rather than third-party logistics
+software,114,0,Profile lists 16 employees and a private company
+software,68,0,Profile is private and employee count is missing
+software,83,0,Profile is private and employee count is missing
+software,65,0,Profile is private despite HR software activity
+software,80,0,Profile lists one employee and private status
+software,268,2,Listed above threshold and delivers software services as a core activity
+software,280,1,Listed above threshold but profile highlights systems integration and engineering
+software,281,1,Listed above threshold but software sits within a broad consulting offering
+software,283,2,Listed above threshold with explicit software product development
+software,286,1,Listed above threshold but company emphasis includes staffing and IT consulting
+food,381,2,French alcoholic beverage producer
+food,382,2,French manufacturer of meals and beverages
+food,383,2,French food manufacturer and canning profile
+food,384,2,French cooperative with food processing
+food,385,2,French company producing ginger drinks
+food,386,2,French wine producer
+food,387,2,French food and beverage manufacturer
+food,394,2,French beverage manufacturer
+food,400,2,French winery and food producer
+packaging,248,2,Packaging and co-packing firm serving cosmetics
+packaging,249,2,Manufactures cosmetic glass packaging
+packaging,250,2,Manufactures containers and serves personal-care brands
+packaging,251,2,Offers packaging designed for cosmetics
+packaging,252,2,Manufactures containers and closures with cosmetics applications
+packaging,255,2,Packaging company supplies cosmetic pumps and containers
+packaging,266,2,Supplies protective packaging and lists cosmetics as a market
+packaging,264,2,Explicitly manufactures and wholesales cosmetic packaging alongside cosmetics
+packaging,263,2,Manufactures customized cosmetic packaging
+packaging,238,0,Candy business with no cosmetics supply evidence
+construction,25,2,US construction contractor over revenue threshold
+construction,26,2,US specialty trade contractor over threshold
+construction,27,2,US construction and engineering firm over threshold
+construction,28,2,US construction firm over threshold
+construction,29,2,US construction firm over threshold
+construction,35,2,US catalog address and qualifying construction activity and revenue
+construction,39,2,US general contractor over threshold
+construction,44,2,US general contractor over threshold
+construction,461,0,Swiss pharmaceutical profile
+construction,264,0,US cosmetics and packaging business
+pharma,444,2,Swiss drug manufacturer and developer
+pharma,445,2,Swiss pharmaceutical development and manufacturing
+pharma,448,2,Swiss therapeutics developer and manufacturer
+pharma,449,2,Swiss dermatological treatments manufacturer
+pharma,450,2,Swiss pharmaceutical profile
+pharma,452,2,Swiss pharmaceutical manufacturing services
+pharma,454,2,Swiss contract pharmaceutical manufacturing and licensing
+pharma,455,2,Swiss contract pharmaceutical development and manufacturing
+pharma,477,2,Swiss profile for development and distribution of medicines
+hr_saas,65,2,European B2B SaaS HR vendor
+hr_saas,66,2,Romanian SaaS provider focused on HR
+hr_saas,69,2,UK SaaS provider selling HR tools to organizations
+hr_saas,70,2,European B2B SaaS payroll and workforce offering
+hr_saas,72,2,French SaaS HR software publisher
+hr_saas,73,2,German employer-facing HR platform
+hr_saas,89,2,Swiss SaaS talent and HR suite
+hr_saas,108,2,French B2B SaaS payroll and HR vendor
+hr_saas,113,2,Irish B2B cloud payroll and HR solutions
+clean_energy,108,0,French payroll software and HR provider
+clean_energy,173,2,Small young company developing hybrid renewables
+clean_energy,186,2,Small young company developing wind turbines
+clean_energy,187,2,Small young maker of renewable system components
+clean_energy,190,2,Small young developer of offshore wind equipment
+clean_energy,200,2,Small young maker of wind turbine installation equipment
+clean_energy,203,1,Founded after threshold with wind activity but staff count missing
+clean_energy,414,1,Founded after threshold with wind activity but staff count missing
+clean_energy,180,0,Founded in 2018 and therefore fails a strict after-2018 condition
+clean_energy,416,0,Founded in 2018 and therefore fails a strict after-2018 condition
+fintech,56,1,European mobile banking aggregator with no growth observations
+fintech,58,1,European banking alternative for businesses with no growth observations
+fintech,55,1,European payment provider with no clear broad banking substitution or growth
+fintech,63,1,French digital payments provider with no growth observations
+fintech,46,1,Agricultural fintech works with banks and growth is unverified
+fintech,383,0,French food producer
+fintech,311,0,EV charging infrastructure company
+fintech,382,0,French food producer
+commerce,48,0,Sells platform and payment technology to retailers
+commerce,289,0,Engineering company without a merchant or commerce platform signal
+commerce,215,1,Online merchant but profile does not establish platform identity
+commerce,216,1,Online sales profile but no platform identity
+commerce,217,1,Operates an online retail platform without identifying its provider
+commerce,218,1,Has online ordering but the commercial platform is not identified
+commerce,220,1,Direct-to-consumer retailer with no verified platform identity
+commerce,276,0,Venture builder with incidental commerce references
+renewables,165,2,Swedish manufacturer of wind tower equipment
+renewables,171,2,Norwegian wind technology manufacturer
+renewables,173,2,Norwegian turbine and hybrid renewable systems activity
+renewables,181,2,Danish wind turbine manufacturer
+renewables,182,2,Danish manufacturer of wind energy equipment
+renewables,176,0,This Swedish profile concerns electricity generation rather than manufacturing
+renewables,185,2,Swedish company produces and sells wind power equipment
+renewables,167,0,Primary address is Finland outside the stated Scandinavia definition
+renewables,204,0,Primary address is Finland outside the stated Scandinavia definition
+renewables,438,1,Swedish renewable semiconductor manufacturer with equipment scope unclear
+battery,338,2,Manufactures lithium anodes and serves automotive applications
+battery,339,2,Makes cathode and anode materials and electric vehicle batteries
+battery,340,2,Makes cathode materials specifically for automotive and EV use
+battery,345,2,Produces cathode materials with automotive use evidence
+battery,346,2,Produces cathode materials for lithium-ion and electric vehicle applications
+battery,348,2,Produces cells and cathode and anode materials for automotive applications
+battery,337,2,Makes solid-state battery materials with electric mobility applications
+battery,356,1,Develops cathode chemistry but commercial supply evidence is unclear
+battery,369,2,Produces lithium battery cathode materials with automotive applications
+battery,377,0,EV charging infrastructure activity without evidence of manufacturing an upstream battery component
+battery,363,2,Manufactures separators with explicit electric vehicle applications
