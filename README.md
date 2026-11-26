@@ -15,6 +15,16 @@ python -m unittest -v
 
 Use `--limit` to control the number of returned entries per group. The counts still describe all matches after deduplication. A single query returns an object and batch mode returns one object per query. The shipped results cover all 12 challenge examples. Unsupported formulations return an explicit error. See `queries.txt` for supported forms.
 
+## Open the web dashboard
+
+```powershell
+python dashboard.py
+```
+
+The browser opens at http://127.0.0.1:8765/. Choose a challenge example or enter a supported query in English. Expand a company to inspect its evidence, use the filters to focus on qualified or review candidates, and export the current result as JSON. Press Ctrl+C in the terminal to stop the server.
+
+Use `--port 8766` if the default port is already occupied. The `--no-browser` flag starts only the server. The dashboard supports `--data` for an alternate JSONL path.
+
 ## Interpret the results
 
 - `qualified` contains candidates with positive catalog evidence for each requirement under the documented policy.

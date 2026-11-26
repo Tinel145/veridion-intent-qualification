@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intent Qualification</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-content">
+      <span class="brand"><span class="mark" aria-hidden="true">IQ</span> Intent Qualification</span>
+      <span class="local"><span aria-hidden="true"></span> Local catalog</span>
+    </div>
+  </header>
+  <main class="frame">
+    <header class="intro">
+      <h1>Company qualification</h1>
+      <p>Find companies that meet your criteria, with evidence from their profiles.</p>
+    </header>
+    <div class="workspace">
+      <section class="card query-card" aria-labelledby="search-title">
+        <h2 id="search-title">Search</h2>
+        <form id="search">
+          <label for="examples">Example query</label>
+          <select id="examples">
+            <option value="">Choose an example</option>
+          </select>
+          <label for="query">Your query</label>
+          <textarea id="query" rows="5" maxlength="300" required aria-describedby="query-help query-error"></textarea>
+          <p class="hint" id="query-help">Use English. You can adapt an example’s location, thresholds, or wording.</p>
+          <p class="error" id="query-error" role="alert"></p>
+          <button class="primary" id="run" type="submit">Qualify companies <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+      <section class="results" aria-labelledby="results-title">
+        <div class="metrics" aria-label="Result counts">
+          <div class="metric"><span>Profiles scanned</span><strong id="scanned">—</strong></div>
+          <div class="metric positive"><span>Qualified</span><strong id="qualified-count">—</strong></div>
+          <div class="metric caution"><span>Needs review</span><strong id="review-count">—</strong></div>
+        </div>
+        <div class="card results-card">
+          <div class="results-header">
+            <div>
+              <h2 id="results-title">Company results</h2>
+              <p id="active-query"></p>
+            </div>
+            <button class="secondary" id="download" type="button" disabled>Export JSON</button>
+          </div>
+          <div class="filters" role="group" aria-label="Show results">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="qualified" aria-pressed="false">Qualified</button>
+            <button type="button" data-filter="needs_review" aria-pressed="false">Needs review</button>
+          </div>
+          <p class="list-status" id="list-status" role="status"></p>
+          <div class="result-list" id="company-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
