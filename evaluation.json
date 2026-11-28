@@ -2,12 +2,12 @@
   "profiles": 477,
   "labeled_pairs": 162,
   "median_query_ms_loaded_catalog": {
-    "tfidf": 0.246,
-    "dense": 6.351,
-    "rules": 7.867,
-    "hybrid": 11.889
+    "tfidf": 0.751,
+    "dense": 21.891,
+    "rules": 22.956,
+    "hybrid": 35.421
   },
-  "semantic_index_initialization_ms": 1065.22,
+  "semantic_index_initialization_ms": 1703.733,
   "candidate_limit": 100,
   "repetitions_per_query": 5,
   "macro_judged_only_ndcg_at_5": {
@@ -26,7 +26,8 @@
         "mode": "hybrid",
         "model": "BAAI/bge-small-en-v1.5",
         "eligible_profiles": 26,
-        "shortlisted_profiles": 26
+        "shortlisted_profiles": 26,
+        "checked_profiles": 26
       },
       "judged_qualified_ids_lost_after_shortlisting": [],
       "tfidf": {
@@ -83,7 +84,8 @@
         "mode": "hybrid",
         "model": "BAAI/bge-small-en-v1.5",
         "eligible_profiles": 36,
-        "shortlisted_profiles": 36
+        "shortlisted_profiles": 36,
+        "checked_profiles": 36
       },
       "judged_qualified_ids_lost_after_shortlisting": [],
       "tfidf": {
@@ -140,7 +142,8 @@
         "mode": "hybrid",
         "model": "BAAI/bge-small-en-v1.5",
         "eligible_profiles": 40,
-        "shortlisted_profiles": 40
+        "shortlisted_profiles": 40,
+        "checked_profiles": 40
       },
       "judged_qualified_ids_lost_after_shortlisting": [],
       "tfidf": {
@@ -197,7 +200,8 @@
         "mode": "hybrid",
         "model": "BAAI/bge-small-en-v1.5",
         "eligible_profiles": 477,
-        "shortlisted_profiles": 100
+        "shortlisted_profiles": 100,
+        "checked_profiles": 100
       },
       "judged_qualified_ids_lost_after_shortlisting": [],
       "tfidf": {
@@ -234,13 +238,13 @@
         "judged_only_ndcg_at_5": 1.0
       },
       "hybrid": {
-        "judged_in_top_5": 5,
+        "judged_in_top_5": 3,
         "top_5_ids": [
           258,
-          260,
-          254,
           264,
-          263
+          263,
+          259,
+          267
         ],
         "judged_only_ndcg_at_5": 1.0
       }
@@ -254,7 +258,8 @@
         "mode": "hybrid",
         "model": "BAAI/bge-small-en-v1.5",
         "eligible_profiles": 55,
-        "shortlisted_profiles": 55
+        "shortlisted_profiles": 55,
+        "checked_profiles": 55
       },
       "judged_qualified_ids_lost_after_shortlisting": [],
       "tfidf": {
@@ -311,7 +316,8 @@
         "mode": "hybrid",
         "model": "BAAI/bge-small-en-v1.5",
         "eligible_profiles": 43,
-        "shortlisted_profiles": 43
+        "shortlisted_profiles": 43,
+        "checked_profiles": 43
       },
       "judged_qualified_ids_lost_after_shortlisting": [],
       "tfidf": {
@@ -368,7 +374,8 @@
         "mode": "hybrid",
         "model": "BAAI/bge-small-en-v1.5",
         "eligible_profiles": 305,
-        "shortlisted_profiles": 100
+        "shortlisted_profiles": 100,
+        "checked_profiles": 100
       },
       "judged_qualified_ids_lost_after_shortlisting": [],
       "tfidf": {
@@ -425,7 +432,8 @@
         "mode": "hybrid",
         "model": "BAAI/bge-small-en-v1.5",
         "eligible_profiles": 237,
-        "shortlisted_profiles": 100
+        "shortlisted_profiles": 100,
+        "checked_profiles": 100
       },
       "judged_qualified_ids_lost_after_shortlisting": [],
       "tfidf": {
@@ -482,7 +490,8 @@
         "mode": "hybrid",
         "model": "BAAI/bge-small-en-v1.5",
         "eligible_profiles": 305,
-        "shortlisted_profiles": 100
+        "shortlisted_profiles": 100,
+        "checked_profiles": 100
       },
       "judged_qualified_ids_lost_after_shortlisting": [],
       "tfidf": {
@@ -539,7 +548,8 @@
         "mode": "hybrid",
         "model": "BAAI/bge-small-en-v1.5",
         "eligible_profiles": 477,
-        "shortlisted_profiles": 100
+        "shortlisted_profiles": 100,
+        "checked_profiles": 100
       },
       "judged_qualified_ids_lost_after_shortlisting": [],
       "tfidf": {
@@ -565,24 +575,24 @@
         "judged_only_ndcg_at_5": 0.3452
       },
       "rules": {
-        "judged_in_top_5": 5,
+        "judged_in_top_5": 3,
         "top_5_ids": [
           215,
           216,
           217,
-          218,
-          220
+          228,
+          234
         ],
         "judged_only_ndcg_at_5": 1.0
       },
       "hybrid": {
-        "judged_in_top_5": 5,
+        "judged_in_top_5": 4,
         "top_5_ids": [
           215,
-          242,
-          220,
           235,
-          224
+          216,
+          228,
+          217
         ],
         "judged_only_ndcg_at_5": 1.0
       }
@@ -596,7 +606,8 @@
         "mode": "hybrid",
         "model": "BAAI/bge-small-en-v1.5",
         "eligible_profiles": 84,
-        "shortlisted_profiles": 84
+        "shortlisted_profiles": 84,
+        "checked_profiles": 84
       },
       "judged_qualified_ids_lost_after_shortlisting": [],
       "tfidf": {
@@ -653,7 +664,8 @@
         "mode": "hybrid",
         "model": "BAAI/bge-small-en-v1.5",
         "eligible_profiles": 477,
-        "shortlisted_profiles": 100
+        "shortlisted_profiles": 100,
+        "checked_profiles": 100
       },
       "judged_qualified_ids_lost_after_shortlisting": [],
       "tfidf": {

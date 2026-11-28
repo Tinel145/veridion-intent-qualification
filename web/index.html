@@ -29,8 +29,9 @@
           </select>
           <label for="query">Your query</label>
           <textarea id="query" rows="5" maxlength="300" required aria-describedby="query-help query-error"></textarea>
-          <p class="hint" id="query-help">Search in English. Recognized queries also get criterion-by-criterion qualification.</p>
+          <p class="hint" id="query-help">Search in English. Include any location, size or business requirements.</p>
           <p class="error" id="query-error" role="alert"></p>
+          <div id="suggestions" aria-label="Search suggestions" aria-live="polite"></div>
           <button class="primary" id="run" type="submit">Qualify companies <span aria-hidden="true">→</span></button>
         </form>
       </section>
@@ -38,7 +39,7 @@
         <div class="metrics" aria-label="Result counts">
           <div class="metric"><span>Profiles scanned</span><strong id="scanned">—</strong></div>
           <div class="metric positive"><span>Qualified</span><strong id="qualified-count">—</strong></div>
-          <div class="metric caution"><span>Needs review</span><strong id="review-count">—</strong></div>
+          <div class="metric caution"><span>Evidence checks</span><strong id="checked-count">—</strong></div>
         </div>
         <div class="card results-card">
           <div class="results-header">
@@ -48,11 +49,6 @@
               <p id="retrieval-status" class="hint"></p>
             </div>
             <button class="secondary" id="download" type="button" disabled>Export JSON</button>
-          </div>
-          <div class="filters" role="group" aria-label="Show results">
-            <button type="button" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" data-filter="qualified" aria-pressed="false">Qualified</button>
-            <button type="button" data-filter="needs_review" aria-pressed="false">Needs review</button>
           </div>
           <p class="list-status" id="list-status" role="status"></p>
           <div class="result-list" id="company-list"></div>

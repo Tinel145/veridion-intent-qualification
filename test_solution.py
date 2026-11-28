@@ -1,10 +1,12 @@
 import unittest
 from pathlib import Path
+from unittest.mock import Mock
 
 from catalog import load_companies, normalize
 from evaluate import Tfidf, ranking_metrics
 from intent import UnsupportedQuery, parse_query
-from solution import qualify, queries_from
+from solution import SearchEngine, qualify, queries_from
+from suggestions import suggest
 
 
 ROOT = Path(__file__).resolve().parent
@@ -45,7 +47,7 @@ class QualificationTests(unittest.TestCase):
     def test_supplier_and_buyer_are_different(self):
         manufacturer = normalize({'core_offerings': ['Cosmetic Packaging Manufacturing']}, 1)
         cosmetics_brand = normalize({'core_offerings': ['Cosmetic Products Manufacturing'],
-                                     'description': 'The cosmetics brand buys packaging from outside suppliers.',
+                                     'description': 'The cosmetics brand buys packaging from a packaging manufacturer.',
                                      'target_markets': ['Cosmetics']}, 2)
         query = parse_query('Companies supplying packaging for cosmetics brands')
         result = qualify([manufacturer, cosmetics_brand], query, 10)
@@ -65,6 +67,77 @@ class QualificationTests(unittest.TestCase):
         result = qualify([merchant, unverified, vendor], query, 10)
         self.assertEqual([item['profile_id'] for item in result['qualified']], [1])
         self.assertEqual([item['profile_id'] for item in result['needs_review']], [2, 3])
+
+    def test_natural_queries_and_merchant_filters(self):
+        self.assertEqual(parse_query('ecom stores'), parse_query('online shops'))
+        self.assertEqual(parse_query('Who makes food and drinks in France?').topic, 'food')
+        self.assertEqual(parse_query('Which firms help cosmetics brands source their packaging?').topic,
+                         'packaging')
+        query = 'Online stores in Romania using Shopify with more than 100 employees'
+        profiles = [
+            normalize({'address': {'country_code': country}, 'employee_count': count,
+                       'description': description, 'business_model': model}, i)
+            for i, (country, count, description, model) in enumerate((
+                ('RO', 101, 'Our online store is powered by Shopify.', []),
+                ('FR', 101, 'Our online store is powered by Shopify.', []),
+                ('RO', 100, 'Our online store is powered by Shopify.', []),
+                ('RO', None, 'Our online store is powered by Shopify.', []),
+                ('RO', 101, 'Our online store is powered by WooCommerce.', []),
+                ('RO', 101, 'We operate online stores for customers using Shopify.', ['E-commerce']),
+                ('RO', 101, 'We operate an ecommerce technology platform.', ['E-commerce']),
+                ('RO', 101, 'We operate an online shop.', []),
+            ), 1)
+        ]
+        engine = SearchEngine(profiles, mode='rules')
+        result = engine.search(query, 10)
+        self.assertEqual(result['status'], 'matched')
+        self.assertEqual([row['profile_id'] for row in result['qualified']], [1])
+        stores = engine.search('ecom stores in Romania', 10)
+        self.assertEqual({row['profile_id'] for row in stores['qualified']}, {1, 3, 4, 5, 8})
+
+    def test_strict_search_expands_empty_shortlist_and_distinguishes_states(self):
+        companies = [normalize({}, i) for i in range(1, 101)] + [
+            normalize({'description': 'We operate an online store.'}, 101)
+        ]
+        engine = SearchEngine(companies, mode='rules')
+        engine.index = Mock()
+        engine.index.scores.return_value = {i: 1 / i for i in range(1, 102)}
+        result = engine.search('ecom stores', 10)
+        self.assertEqual(result['status'], 'matched')
+        self.assertEqual([row['profile_id'] for row in result['qualified']], [101])
+        self.assertEqual(result['retrieval']['shortlisted_profiles'], 100)
+        self.assertEqual(result['retrieval']['checked_profiles'], 101)
+        missing = engine.search('Online stores using Shopify', 10)
+        self.assertEqual(missing['status'], 'no_match')
+        self.assertEqual(missing['qualified'], [])
+        self.assertIn('in this catalog', missing['message'])
+        # Unknown constraints are preserved as a failure of interpretation.
+        unsupported = engine.search('Online stores with purple logos', 10)
+        self.assertEqual(unsupported['status'], 'unsupported')
+        self.assertIn('purple logos', unsupported['unsupported_detail'])
+        self.assertEqual(unsupported['qualified'], [])
+        self.assertEqual(engine.index.scores.call_count, 2)
+
+    def test_suggestions_preserve_criteria_or_explain_the_change(self):
+        examples = queries_from(ROOT / 'queries.txt')
+        query = 'ecom stores in Romania using Shopify with over 40 employees'
+        intent = parse_query(query)
+        options = suggest(query, examples)
+        self.assertEqual(len(options), 3)
+        for option in options[:2]:
+            self.assertEqual(option['kind'], 'reformulation')
+            self.assertEqual(parse_query(option['query']), intent)
+        relaxed = parse_query(options[2]['query'])
+        self.assertEqual(options[2]['kind'], 'broader')
+        self.assertIn('Without the Shopify requirement', options[2]['explanation'])
+        self.assertEqual((relaxed.countries, relaxed.numbers), (intent.countries, intent.numbers))
+        self.assertEqual(relaxed.topic, 'online_stores')
+        uncertain = suggest('ecom stores in Romania with purple logos', examples)
+        self.assertTrue(uncertain)
+        self.assertTrue(all(option['kind'] == 'broader' and
+                            'purple logos' in option['explanation'] for option in uncertain))
+        self.assertTrue(all(parse_query(option['query']).countries == {'ro'} for option in uncertain))
+        self.assertFalse(suggest('a recipe for pancakes', examples))
 
     def test_fintech_growth_requires_metric_and_period(self):
         query = parse_query('Fast-growing fintech companies competing with traditional banks in Europe')

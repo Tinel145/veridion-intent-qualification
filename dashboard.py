@@ -8,8 +8,8 @@ from pathlib import Path
 from threading import Timer
 
 from catalog import load_companies
-from intent import UnsupportedQuery
 from solution import SearchEngine, queries_from
+from suggestions import suggest
 
 
 ROOT = Path(__file__).resolve().parent
@@ -55,7 +55,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self.send_content(200, (ROOT / 'web' / filename).read_bytes(), content_type)
 
     def do_POST(self):
-        if self.path != '/api/qualify':
+        if self.path not in {'/api/qualify', '/api/suggestions'}:
             self.send_json(404, {'error': 'Page not found.'})
             return
         if self.headers.get_content_type() != 'application/json':
@@ -73,12 +73,12 @@ class DashboardHandler(BaseHTTPRequestHandler):
         if not isinstance(query, str) or not query.strip() or len(query) > MAX_QUERY:
             self.send_json(400, {'error': f'Enter a query of 1–{MAX_QUERY} characters.'})
             return
-        try:
-            results = self.server.engine.search(query.strip(), len(self.server.engine.companies))
-        except UnsupportedQuery:
-            self.send_json(422, {'error': 'This query cannot be interpreted. Try an example or adapt its wording.'})
+        query = query.strip()
+        engine = self.server.engine
+        if self.path == '/api/suggestions':
+            self.send_json(200, {'suggestions': suggest(query, self.server.examples, engine.index)})
             return
-        self.send_json(200, {'query': query.strip(), **results})
+        self.send_json(200, {'query': query, **engine.search(query, len(engine.companies))})
 
 
 def main():

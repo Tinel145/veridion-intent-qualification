@@ -71,13 +71,17 @@ POLICIES = {
         rule('Packaging production or supply', nearby(PACK, rf'{MAKE_OR_SUPPLY}|export\w*|solutions?|packaging materials'),
              ('offering', 'description'), ('industry',),
              description_direct=(
-                 r'\b(?:a|an) (?:[a-z-]+ ){0,2}packaging (?:company|supplier|manufacturer)\b|'
+                 rf'^(?![^.!?;]*\b(?:buy\w*|purchas\w*|outsourc\w*|sources?)\b[^.!?;]*\b(?:{PACK})\b)'
+                 rf'(?![^.!?;]*\b(?:{PACK})\b[^.!?;]*\b(?:purchased|bought|sourced) from\b)'
+                 r'[^.!?;]*?(?:'
+                 r'\b(?:is|are|operates as) (?:a|an) (?:[a-z-]+ ){0,2}packaging (?:company|supplier|manufacturer)\b|'
                  r'\b(?:manufactur(?:e[sd]?|ing)|produc(?:e[sd]?|ing)|suppl(?:y|ies|ying)|'
                  r'distribut(?:e[sd]?|ing)|provid(?:e[sd]?|ing)|offers?) '
                  r'(?:custom(?:ized)? |cosmetics? |glass |plastic |eco-friendly |beauty |'
                  r'protective |[a-z]+-based |a range of ){0,4}'
                  rf'(?:{PACK})\b|'
                  rf'{nearby(PACK, r"manufacturing|production|distribution|wholesale", 35)}'
+                 r')'
              )),
         rule('Cosmetics or personal care application', rf'{nearby(PACK, COSMETICS, 70)}|\b(?:{COSMETICS})\b', ('offering', 'market'), ('description',)),
     ),
@@ -109,14 +113,28 @@ POLICIES = {
 }
 
 
+ONLINE_MERCHANT = rule(
+    'Online merchant activity', rf'\b(?:{COMMERCE}|online shops?)\b',
+    ('description', 'offering', 'model'), ('model', 'market', 'description', 'offering'),
+    direct=(
+        r'^(?=.*\be-?commerce\b)(?=.*(?:^|; )retail(?:;|$)).+$|'
+        r'^online (?:retail|product sales|store operations)$|'
+        r'\b(?:is an? (?:online retailer|e-commerce retailer)|(?:sells|retails) [^.!?;]{1,75} online)\b|'
+        r'\b(?:operates?|maintains?|runs?|our|its|the company.s)\b[^.!?;]{0,85}'
+        r'\bonline (?:stores?|shops?)\b'
+        r'(?! (?:for|on behalf of|used by) (?:its |their )?(?:clients?|customers?|merchants?))'
+    ),
+)
+
+
 def commerce_policy(platforms):
+    store = r'(?:our |its |the company.s |the retailer.s )(?:own )?(?:online |web |e-?commerce )?(?:store|shop|website|storefront|platform)'
     return (
-        rule('Online merchant activity', rf'\b(?:{COMMERCE})\b',
-             ('model', 'description', 'offering'), ('market', 'description'),
-             direct=(r'^e-?commerce$|\bonline retail(?:er|ers|ing)?\b|'
-                     r'\b(?:operates?|maintains?|runs?)\b[^.!?;]{0,58}\b(?:online store|e-?commerce platforms?)\b|'
-                     r'\b(?:online|direct-to-consumer)\b[^.!?;]{0,32}\bretail\b')),
-        rule('Use of a named commerce platform', nearby(platforms, PLATFORM_USE), ('description', 'offering'), ('market',)),
+        ONLINE_MERCHANT,
+        rule('Use of a named commerce platform', nearby(platforms, PLATFORM_USE),
+             ('description',), ('description', 'offering', 'market'),
+             direct=(rf'\b{store}\b[^.!?;]{{0,32}}\b(?:{PLATFORM_USE}) (?:{platforms})\b|'
+                     rf'\b(?:uses|runs on|migrated to) (?:{platforms}) (?:for|to power) {store}\b')),
     )
 
 
@@ -129,6 +147,7 @@ def battery_policy(role):
 
 
 POLICIES.update({
+    'online_stores': (ONLINE_MERCHANT,),
     'commerce': commerce_policy(PLATFORM),
     'shopify': commerce_policy(r'shopify(?: plus)?'),
     'battery': battery_policy(MAKE_OR_SUPPLY),

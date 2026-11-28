@@ -13,7 +13,7 @@ from pathlib import Path
 from catalog import load_companies
 from criteria import POLICIES
 from intent import UnsupportedQuery, parse_query
-from semantic import MODEL, DenseIndex, dense_ranking
+from semantic import MODEL, DenseIndex
 
 
 COMPARISONS = {'>': operator.gt, '<': operator.lt}
@@ -70,7 +70,10 @@ def evidence_for(company, rule):
                     pattern = rule.description_direct
                 elif rule.direct_pattern is not None:
                     pattern = rule.direct_pattern
-            for snippet in company.fields[field]:
+            snippets = company.fields[field]
+            if field == 'model' and len(snippets) > 1:
+                snippets = (*snippets, '; '.join(snippets))
+            for snippet in snippets:
                 match = next((hit for hit in pattern.finditer(snippet)
                               if not NEGATION.search(snippet[max(0, hit.start() - 36):hit.start()])), None)
                 if match is not None:
@@ -113,7 +116,7 @@ def evaluate_company(company, rules, checks):
     }
 
 
-def qualify(companies, intent, limit, semantic_scores=None, candidate_limit=100):
+def qualify(companies, intent, limit, semantic_scores=None, candidate_limit=100, *, expand_if_empty=False):
     rules = POLICIES[intent.topic]
     eligible = [(company, checks) for company in companies
                 if (checks := structured_checks(company, intent)) is not None]
@@ -124,14 +127,24 @@ def qualify(companies, intent, limit, semantic_scores=None, candidate_limit=100)
         )
 
     ranked = []
-    for company, checks in candidates:
-        decision = evaluate_company(company, rules, checks)
-        if decision is not None:
-            score, result = decision
-            similarity = semantic_scores[company.id] if semantic_scores is not None else 0
-            if semantic_scores is not None:
-                result['semantic_similarity'] = round(similarity, 4)
-            ranked.append(((*score, similarity), company, result))
+
+    def check_batch(batch):
+        for company, checks in batch:
+            decision = evaluate_company(company, rules, checks)
+            if decision is not None:
+                score, result = decision
+                similarity = semantic_scores[company.id] if semantic_scores is not None else 0
+                if semantic_scores is not None:
+                    result['semantic_similarity'] = round(similarity, 4)
+                ranked.append(((*score, similarity), company, result))
+
+    check_batch(candidates)
+    checked = len(candidates)
+    if (expand_if_empty and checked < len(eligible)
+            and not any(not entry[2]['review_reasons'] for entry in ranked)):
+        shortlisted = {company.id for company, _ in candidates}
+        check_batch(entry for entry in eligible if entry[0].id not in shortlisted)
+        checked = len(eligible)
 
     ranked.sort(key=lambda entry: (
         bool(entry[2]['review_reasons']), *(-value for value in entry[0]), entry[1].id,
@@ -156,6 +169,7 @@ def qualify(companies, intent, limit, semantic_scores=None, candidate_limit=100)
             'model': MODEL if semantic_scores is not None else None,
             'eligible_profiles': len(eligible),
             'shortlisted_profiles': len(candidates),
+            'checked_profiles': checked,
         },
         'qualified_count': len(qualified), 'needs_review_count': len(review),
         'qualified': qualified[:limit], 'needs_review': review[:limit],
@@ -172,42 +186,25 @@ class SearchEngine:
         if intent is None:
             try:
                 intent = parse_query(query)
-            except UnsupportedQuery:
-                if self.index is None:
-                    raise
-                return self.discover(query, limit)
-        scores = self.index.scores(query) if self.index is not None else None
-        return qualify(self.companies, intent, limit, scores, self.candidate_limit)
-
-    def discover(self, query, limit):
-        expanded = re.sub(r'\becomm?\b', 'e-commerce', query, flags=re.IGNORECASE)
-        scores = self.index.scores(expanded)
-        ranked = dense_ranking(self.companies, scores)[:min(25, self.candidate_limit)]
-        profiles = {company.id: company for company in self.companies}
-        return {
-            'intent': None,
-            'profiles_scanned': len(self.companies),
-            'retrieval': {
-                'mode': 'semantic_only',
-                'model': MODEL,
-                'eligible_profiles': len(self.companies),
-                'shortlisted_profiles': len(ranked),
-            },
-            'qualified_count': 0,
-            'needs_review_count': len(ranked),
-            'qualified': [],
-            'needs_review': [
-                {
-                    'profile_id': id_, 'name': profiles[id_].name,
-                    'website': profiles[id_].website, 'country': profiles[id_].country,
-                    'semantic_similarity': round(scores[id_], 4),
-                    'structured_evidence': [], 'criteria': [],
-                    'profile_excerpt': next(iter(profiles[id_].fields['description']), ''),
-                    'review_reasons': ['This query was searched by similarity. Its criteria are unverified.'],
+            except UnsupportedQuery as error:
+                return {
+                    'status': 'unsupported',
+                    'message': 'This query includes a requirement the system cannot verify.',
+                    'unsupported_detail': str(error),
+                    'intent': None, 'profiles_scanned': 0,
+                    'retrieval': {'mode': 'unavailable', 'model': None, 'eligible_profiles': 0,
+                                  'shortlisted_profiles': 0, 'checked_profiles': 0},
+                    'qualified_count': 0, 'qualified': [],
                 }
-                for id_ in ranked[:limit]
-            ],
-        }
+        scores = self.index.scores(query) if self.index is not None else None
+        result = qualify(self.companies, intent, limit, scores, self.candidate_limit,
+                         expand_if_empty=True)
+        result.pop('needs_review')
+        result.pop('needs_review_count')
+        result['status'] = 'matched' if result['qualified_count'] else 'no_match'
+        result['message'] = (None if result['qualified_count'] else
+                             'No companies in this catalog could be verified against all your criteria.')
+        return result
 
 
 def queries_from(path):
@@ -221,7 +218,7 @@ def main():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--query')
     source.add_argument('--queries', type=Path, help='UTF-8 file with one query per line')
-    parser.add_argument('--limit', type=int, default=10, help='Maximum results in each group')
+    parser.add_argument('--limit', type=int, default=10, help='Maximum qualified companies to return')
     parser.add_argument('--output', type=Path, help='Write JSON to this file')
     parser.add_argument('--mode', choices=('hybrid', 'rules'), default='hybrid')
     parser.add_argument('--candidate-limit', type=int, default=100)

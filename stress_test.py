@@ -16,7 +16,7 @@ from solution import qualify, queries_from
 ROOT = Path(__file__).resolve().parent
 
 # These examples use the challenge policies on previously unused wording.
-# The last two express recognizable requests outside the current grammar.
+# The final two include explicit constraints outside the current grammar.
 PARAPHRASES = (
     ('Find me packaging vendors for skincare brands', 'packaging'),
     ('Show me freight providers in Romania', 'logistics'),
@@ -25,6 +25,8 @@ PARAPHRASES = (
     ('We need renewable energy equipment makers in Scandinavia', 'renewables'),
     ('Who makes food and drinks in France?', 'food'),
     ('Which firms help cosmetics brands source their packaging?', 'packaging'),
+    ('Online stores in Romania with purple logos', 'online_stores'),
+    ('Logistics companies in Germany and Romania', 'logistics'),
 )
 
 # Expectations are specified independently of engine output.

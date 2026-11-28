@@ -83,10 +83,13 @@ class DenseIndex:
         lengths = np.linalg.norm(vectors, axis=1, keepdims=True)
         return vectors / np.maximum(lengths, 1e-12)
 
-    def scores(self, query):
+    def embed_queries(self, queries):
         # The embedding operation is shared across HTTP request threads.
         with self.lock:
-            vector = self.normalized(list(self.encoder.query_embed([query])))[0]
+            return self.normalized(list(self.encoder.query_embed(queries)))
+
+    def scores(self, query):
+        vector = self.embed_queries([query])[0]
         return dict(zip(self.ids, map(float, self.vectors @ vector)))
 
 

@@ -14,10 +14,10 @@
       "mode": "hybrid",
       "model": "BAAI/bge-small-en-v1.5",
       "eligible_profiles": 26,
-      "shortlisted_profiles": 26
+      "shortlisted_profiles": 26,
+      "checked_profiles": 26
     },
     "qualified_count": 4,
-    "needs_review_count": 2,
     "qualified": [
       {
         "profile_id": 7,
@@ -128,58 +128,8 @@
         "semantic_similarity": 0.6585
       }
     ],
-    "needs_review": [
-      {
-        "profile_id": 6,
-        "name": "OMV",
-        "website": "omv.ro",
-        "country": "ro",
-        "structured_evidence": [
-          "Primary address country: RO"
-        ],
-        "criteria": [
-          {
-            "criterion": "Freight, storage or distribution services",
-            "status": "partial",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Supply Chain Logistics Services"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "Freight, storage or distribution services: partial evidence"
-        ],
-        "semantic_similarity": 0.6827
-      },
-      {
-        "profile_id": 17,
-        "name": "OSCAR",
-        "website": "oscars.ro",
-        "country": "ro",
-        "structured_evidence": [
-          "Primary address country: RO"
-        ],
-        "criteria": [
-          {
-            "criterion": "Freight, storage or distribution services",
-            "status": "partial",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Logistics and Storage Services"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "Freight, storage or distribution services: partial evidence"
-        ],
-        "semantic_similarity": 0.6512
-      }
-    ]
+    "status": "matched",
+    "message": null
   },
   {
     "query": "Public software companies with more than 1,000 employees.",
@@ -200,10 +150,10 @@
       "mode": "hybrid",
       "model": "BAAI/bge-small-en-v1.5",
       "eligible_profiles": 36,
-      "shortlisted_profiles": 36
+      "shortlisted_profiles": 36,
+      "checked_profiles": 36
     },
     "qualified_count": 10,
-    "needs_review_count": 1,
     "qualified": [
       {
         "profile_id": 286,
@@ -470,34 +420,8 @@
         "semantic_similarity": 0.565
       }
     ],
-    "needs_review": [
-      {
-        "profile_id": 269,
-        "name": "Concentrix",
-        "website": "concentrix.com",
-        "country": "us",
-        "structured_evidence": [
-          "Publicly traded",
-          "employee_count: 440000 (> 1,000)"
-        ],
-        "criteria": [
-          {
-            "criterion": "Software products or development services",
-            "status": "partial",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Enterprise Software Solutions Development"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "Software products or development services: partial evidence"
-        ],
-        "semantic_similarity": 0.6136
-      }
-    ]
+    "status": "matched",
+    "message": null
   },
   {
     "query": "Food and beverage manufacturers in France",
@@ -514,10 +438,10 @@
       "mode": "hybrid",
       "model": "BAAI/bge-small-en-v1.5",
       "eligible_profiles": 40,
-      "shortlisted_profiles": 40
+      "shortlisted_profiles": 40,
+      "checked_profiles": 40
     },
     "qualified_count": 20,
-    "needs_review_count": 0,
     "qualified": [
       {
         "profile_id": 386,
@@ -1056,7 +980,8 @@
         "semantic_similarity": 0.7022
       }
     ],
-    "needs_review": []
+    "status": "matched",
+    "message": null
   },
   {
     "query": "Companies that could supply packaging materials for a direct-to-consumer cosmetics brand",
@@ -1071,10 +996,10 @@
       "mode": "hybrid",
       "model": "BAAI/bge-small-en-v1.5",
       "eligible_profiles": 477,
-      "shortlisted_profiles": 100
+      "shortlisted_profiles": 100,
+      "checked_profiles": 100
     },
     "qualified_count": 20,
-    "needs_review_count": 4,
     "qualified": [
       {
         "profile_id": 258,
@@ -1116,84 +1041,6 @@
         "semantic_similarity": 0.7459
       },
       {
-        "profile_id": 260,
-        "name": "SZ SJ Packaging",
-        "website": "szsjpackaging.com",
-        "country": "cn",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Packaging production or supply",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Eco-Friendly Cosmetic Packaging Manufacturing"
-              },
-              {
-                "field": "Description",
-                "excerpt": "Shenzhen SJ Packaging Co., Ltd, DBA SZ SJ Packaging, is a Chinese manufacturing company specialized in the production of"
-              }
-            ]
-          },
-          {
-            "criterion": "Cosmetics or personal care application",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Eco-Friendly Cosmetic Packaging Manufacturing"
-              },
-              {
-                "field": "Target market",
-                "excerpt": "Beauty and Personal Care"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [],
-        "semantic_similarity": 0.7357
-      },
-      {
-        "profile_id": 254,
-        "name": "Crystal International",
-        "website": "crystalintl.com",
-        "country": "ca",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Packaging production or supply",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Glass Packaging Component Manufacturing"
-              },
-              {
-                "field": "Description",
-                "excerpt": "Group Inc., DBA Crystal International, is a Canadian packaging company specialized in plastic injection molding"
-              }
-            ]
-          },
-          {
-            "criterion": "Cosmetics or personal care application",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Color Cosmetics Packaging Manufacturing"
-              },
-              {
-                "field": "Target market",
-                "excerpt": "Personal Care"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [],
-        "semantic_similarity": 0.7307
-      },
-      {
         "profile_id": 264,
         "name": null,
         "website": "seycosmetics.co.uk",
@@ -1210,7 +1057,7 @@
               },
               {
                 "field": "Description",
-                "excerpt": "company specialized in the production and distribution of beauty cosmetics and cosmetic packaging."
+                "excerpt": "Bodis, LLC is a United States company specialized in the production and distribution of beauty cosmetics and cosmetic packaging."
               }
             ]
           },
@@ -1288,7 +1135,7 @@
               },
               {
                 "field": "Description",
-                "excerpt": "nese manufacturing company engaged in the production of cosmetic packaging products, including cosmetic plastic bott"
+                "excerpt": "is a Chinese manufacturing company engaged in the production of cosmetic packaging products, including cosmetic plastic bott"
               }
             ]
           },
@@ -1309,45 +1156,6 @@
         ],
         "review_reasons": [],
         "semantic_similarity": 0.7191
-      },
-      {
-        "profile_id": 261,
-        "name": "Ningbo Onson",
-        "website": "onsonpackaging.com",
-        "country": "cn",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Packaging production or supply",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Cosmetic Packaging Global Distribution"
-              },
-              {
-                "field": "Description",
-                "excerpt": "y specialized in the design, molding, and production of cosmetic packaging products."
-              }
-            ]
-          },
-          {
-            "criterion": "Cosmetics or personal care application",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Custom Cosmetic Packaging Development"
-              },
-              {
-                "field": "Target market",
-                "excerpt": "Cosmetics"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [],
-        "semantic_similarity": 0.7122
       },
       {
         "profile_id": 267,
@@ -1405,7 +1213,7 @@
               },
               {
                 "field": "Description",
-                "excerpt": "G) is a Vietnamese company engaged in the manufacturing and supply of cosmetic bottles, jars, and related accessories, as well as cust"
+                "excerpt": "(CÔNG TY TNHH BAO BÌ MINH TRANG) is a Vietnamese company engaged in the manufacturing and supply of cosmetic bottles, jars, and related accessories, as well as cust"
               }
             ]
           },
@@ -1483,7 +1291,7 @@
               },
               {
                 "field": "Description",
-                "excerpt": "e manufacturer specialized in the design, production, and sale of cosmetic packaging, including cosmetic jars, foam bottles, l"
+                "excerpt": "Jincheng Wenjing Packaging, DBA Wenjing Packaging, is a Chinese manufacturer specialized in the design, production, and sale of cosmetic packaging, including cosmetic jars, foam bottles, l"
               }
             ]
           },
@@ -1561,7 +1369,7 @@
               },
               {
                 "field": "Description",
-                "excerpt": "SS PACKAGING CO.,LTD, DBA BAOLILONG GLASS PACKAGING, is a Chinese manufacturing company specialized in the production and"
+                "excerpt": "The company serves the cosmetics industry, focusing on women seeking natural skincare products, and also provides packaging services such as silk screen printing, 3D"
               }
             ]
           },
@@ -1600,7 +1408,7 @@
               },
               {
                 "field": "Description",
-                "excerpt": "a Chinese trading company engaged in the manufacturing and supply of packaging products, including plastic, glass, and p"
+                "excerpt": "is a Chinese trading company engaged in the manufacturing and supply of packaging products, including plastic, glass, and p"
               }
             ]
           },
@@ -1639,7 +1447,7 @@
               },
               {
                 "field": "Description",
-                "excerpt": "Vetipak B.V., DBA Vetipak, is a Dutch packaging company that operates as a co-manufacturing and c"
+                "excerpt": "Vetipak is involved in packaging and containers manufacturing, logistics, and supply chain management,"
               }
             ]
           },
@@ -1678,7 +1486,7 @@
               },
               {
                 "field": "Description",
-                "excerpt": "s a co-packer and bottled water supplier, providing customized packaging formats such as sachets, bottles, jars, g"
+                "excerpt": "The company operates as a co-packer and bottled water supplier, providing customized packaging formats such as sachets, bottles, jars, g"
               }
             ]
           },
@@ -1717,7 +1525,7 @@
               },
               {
                 "field": "Description",
-                "excerpt": "manufacturing company specialized in the production and supply of cosmetic packaging solutions, including airless pumps, vacuu"
+                "excerpt": "(연우), DBA YONWOO (연우), is a South Korean manufacturing company specialized in the production and supply of cosmetic packaging solutions, including airless pumps, vacuu"
               }
             ]
           },
@@ -1814,6 +1622,76 @@
         "semantic_similarity": 0.7556
       },
       {
+        "profile_id": 260,
+        "name": "SZ SJ Packaging",
+        "website": "szsjpackaging.com",
+        "country": "cn",
+        "structured_evidence": [],
+        "criteria": [
+          {
+            "criterion": "Packaging production or supply",
+            "status": "supported",
+            "evidence": [
+              {
+                "field": "Core offering",
+                "excerpt": "Eco-Friendly Cosmetic Packaging Manufacturing"
+              }
+            ]
+          },
+          {
+            "criterion": "Cosmetics or personal care application",
+            "status": "supported",
+            "evidence": [
+              {
+                "field": "Core offering",
+                "excerpt": "Eco-Friendly Cosmetic Packaging Manufacturing"
+              },
+              {
+                "field": "Target market",
+                "excerpt": "Beauty and Personal Care"
+              }
+            ]
+          }
+        ],
+        "review_reasons": [],
+        "semantic_similarity": 0.7357
+      },
+      {
+        "profile_id": 254,
+        "name": "Crystal International",
+        "website": "crystalintl.com",
+        "country": "ca",
+        "structured_evidence": [],
+        "criteria": [
+          {
+            "criterion": "Packaging production or supply",
+            "status": "supported",
+            "evidence": [
+              {
+                "field": "Core offering",
+                "excerpt": "Glass Packaging Component Manufacturing"
+              }
+            ]
+          },
+          {
+            "criterion": "Cosmetics or personal care application",
+            "status": "supported",
+            "evidence": [
+              {
+                "field": "Core offering",
+                "excerpt": "Color Cosmetics Packaging Manufacturing"
+              },
+              {
+                "field": "Target market",
+                "excerpt": "Personal Care"
+              }
+            ]
+          }
+        ],
+        "review_reasons": [],
+        "semantic_similarity": 0.7307
+      },
+      {
         "profile_id": 266,
         "name": "Flextribe",
         "website": "flextribe.co",
@@ -1847,14 +1725,12 @@
         ],
         "review_reasons": [],
         "semantic_similarity": 0.7226
-      }
-    ],
-    "needs_review": [
+      },
       {
-        "profile_id": 238,
-        "name": "PEZ Candy",
-        "website": "pez.com",
-        "country": "us",
+        "profile_id": 261,
+        "name": "Ningbo Onson",
+        "website": "onsonpackaging.com",
+        "country": "cn",
         "structured_evidence": [],
         "criteria": [
           {
@@ -1863,110 +1739,31 @@
             "evidence": [
               {
                 "field": "Core offering",
-                "excerpt": "PEZ Dispenser Distribution"
+                "excerpt": "Cosmetic Packaging Global Distribution"
+              }
+            ]
+          },
+          {
+            "criterion": "Cosmetics or personal care application",
+            "status": "supported",
+            "evidence": [
+              {
+                "field": "Core offering",
+                "excerpt": "Custom Cosmetic Packaging Development"
               },
               {
-                "field": "Description",
-                "excerpt": "is an American company specialized in the production and distribution of PEZ dispensers and candies."
+                "field": "Target market",
+                "excerpt": "Cosmetics"
               }
             ]
-          },
-          {
-            "criterion": "Cosmetics or personal care application",
-            "status": "unverified",
-            "evidence": []
           }
         ],
-        "review_reasons": [
-          "Cosmetics or personal care application: missing evidence"
-        ],
-        "semantic_similarity": 0.6714
-      },
-      {
-        "profile_id": 396,
-        "name": "GreenLeaf Mate",
-        "website": "greenleaf-mate.com",
-        "country": "fr",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Packaging production or supply",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Eco-Friendly Packaging Solutions"
-              }
-            ]
-          },
-          {
-            "criterion": "Cosmetics or personal care application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Cosmetics or personal care application: missing evidence"
-        ],
-        "semantic_similarity": 0.6429
-      },
-      {
-        "profile_id": 476,
-        "name": "KD Pharma Group",
-        "website": "kdpharmagroup.com",
-        "country": "ch",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Packaging production or supply",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Description",
-                "excerpt": "ation, chemical synthesis, encapsulation, packaging, and the production of finished dosage forms for pharmaceutic"
-              }
-            ]
-          },
-          {
-            "criterion": "Cosmetics or personal care application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Cosmetics or personal care application: missing evidence"
-        ],
-        "semantic_similarity": 0.6111
-      },
-      {
-        "profile_id": 452,
-        "name": "Siegfried",
-        "website": "siegfried.ch",
-        "country": "ch",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Packaging production or supply",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Description",
-                "excerpt": "development, optimization, registration, production, packaging, and logistics for pharmaceutical and che"
-              }
-            ]
-          },
-          {
-            "criterion": "Cosmetics or personal care application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Cosmetics or personal care application: missing evidence"
-        ],
-        "semantic_similarity": 0.6086
+        "review_reasons": [],
+        "semantic_similarity": 0.7122
       }
-    ]
+    ],
+    "status": "matched",
+    "message": null
   },
   {
     "query": "Construction companies in the United States with revenue over $50 million",
@@ -1989,10 +1786,10 @@
       "mode": "hybrid",
       "model": "BAAI/bge-small-en-v1.5",
       "eligible_profiles": 55,
-      "shortlisted_profiles": 55
+      "shortlisted_profiles": 55,
+      "checked_profiles": 55
     },
     "qualified_count": 20,
-    "needs_review_count": 0,
     "qualified": [
       {
         "profile_id": 39,
@@ -2547,7 +2344,8 @@
         "semantic_similarity": 0.613
       }
     ],
-    "needs_review": []
+    "status": "matched",
+    "message": null
   },
   {
     "query": "Pharmaceutical companies in Switzerland",
@@ -2564,10 +2362,10 @@
       "mode": "hybrid",
       "model": "BAAI/bge-small-en-v1.5",
       "eligible_profiles": 43,
-      "shortlisted_profiles": 43
+      "shortlisted_profiles": 43,
+      "checked_profiles": 43
     },
     "qualified_count": 34,
-    "needs_review_count": 0,
     "qualified": [
       {
         "profile_id": 450,
@@ -3444,7 +3242,8 @@
         "semantic_similarity": 0.6707
       }
     ],
-    "needs_review": []
+    "status": "matched",
+    "message": null
   },
   {
     "query": "B2B SaaS companies providing HR solutions in Europe",
@@ -3506,10 +3305,10 @@
       "mode": "hybrid",
       "model": "BAAI/bge-small-en-v1.5",
       "eligible_profiles": 305,
-      "shortlisted_profiles": 100
+      "shortlisted_profiles": 100,
+      "checked_profiles": 100
     },
     "qualified_count": 50,
-    "needs_review_count": 0,
     "qualified": [
       {
         "profile_id": 113,
@@ -5946,7 +5745,8 @@
         "semantic_similarity": 0.7132
       }
     ],
-    "needs_review": []
+    "status": "matched",
+    "message": null
   },
   {
     "query": "Clean energy startups founded after 2018 with fewer than 200 employees",
@@ -5972,10 +5772,10 @@
       "mode": "hybrid",
       "model": "BAAI/bge-small-en-v1.5",
       "eligible_profiles": 237,
-      "shortlisted_profiles": 100
+      "shortlisted_profiles": 100,
+      "checked_profiles": 100
     },
     "qualified_count": 18,
-    "needs_review_count": 36,
     "qualified": [
       {
         "profile_id": 173,
@@ -6478,1019 +6278,8 @@
         "semantic_similarity": 0.565
       }
     ],
-    "needs_review": [
-      {
-        "profile_id": 205,
-        "name": "VASOL TECH",
-        "website": "vasol.se",
-        "country": "se",
-        "structured_evidence": [
-          "employee_count: 6 (< 200)"
-        ],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Monocrystalline Solar Panel Manufacturing"
-              },
-              {
-                "field": "Description",
-                "excerpt": "Swedish company specialized in providing solar power solutions for remote and crisis-affected"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.6228
-      },
-      {
-        "profile_id": 420,
-        "name": "Lundeseter Solcellepark",
-        "website": "lscp.no",
-        "country": "no",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Solar Panel Manufacturing"
-              },
-              {
-                "field": "Description",
-                "excerpt": "ized in the development and production of solar panels, operating as a service provider in the r"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.6227
-      },
-      {
-        "profile_id": 189,
-        "name": "Sowin Power",
-        "website": "sowinpower.no",
-        "country": "no",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Solar and Wind Energy Integration"
-              },
-              {
-                "field": "Description",
-                "excerpt": "abin and residential markets, focusing on clean energy solutions for individuals and households."
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.621
-      },
-      {
-        "profile_id": 212,
-        "name": "Logic-Energy",
-        "website": "teunhulst.nl",
-        "country": "dk",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Renewable Energy Product Distribution"
-              },
-              {
-                "field": "Description",
-                "excerpt": "ged in the design and production of small wind turbines, with a focus on renewable energy solutio"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.6189
-      },
-      {
-        "profile_id": 443,
-        "name": "Folksol",
-        "website": "folksol.se",
-        "country": "se",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Renewable Energy Solutions"
-              },
-              {
-                "field": "Description",
-                "excerpt": "ksol, is a Swedish company specialized in solar energy solutions, focusing on solar panels, smar"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.6136
-      },
-      {
-        "profile_id": 419,
-        "name": "Kraftkar Energi",
-        "website": "kraftkarenergi.no",
-        "country": "no",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Solar Panel Manufacturing"
-              },
-              {
-                "field": "Description",
-                "excerpt": "gi, is a Norwegian company specialized in renewable energy solutions, with a focus on solar energy."
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.6113
-      },
-      {
-        "profile_id": 203,
-        "name": "Verta",
-        "website": null,
-        "country": "no",
-        "structured_evidence": [
-          "year_founded: 2023 (> 2,018)"
-        ],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Clean Energy Technology Development"
-              },
-              {
-                "field": "Description",
-                "excerpt": "specializing in small-scale vertical axis wind turbines for renewable energy generation."
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid"
-        ],
-        "semantic_similarity": 0.6093
-      },
-      {
-        "profile_id": 414,
-        "name": "Verta",
-        "website": null,
-        "country": "no",
-        "structured_evidence": [
-          "year_founded: 2023 (> 2,018)"
-        ],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Clean Energy Technology Development"
-              },
-              {
-                "field": "Description",
-                "excerpt": "specializing in small-scale vertical axis wind turbines for renewable energy generation."
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid"
-        ],
-        "semantic_similarity": 0.6093
-      },
-      {
-        "profile_id": 436,
-        "name": "Parkasol",
-        "website": "parkasol.se",
-        "country": "se",
-        "structured_evidence": [
-          "employee_count: 1 (< 200)"
-        ],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Renewable Energy Utilization Services"
-              },
-              {
-                "field": "Description",
-                "excerpt": "arking solutions, including carports with solar panels and charging stations."
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.6033
-      },
-      {
-        "profile_id": 437,
-        "name": "Home Energy",
-        "website": "homeenergy.se",
-        "country": "se",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Renewable Energy Product Distribution"
-              },
-              {
-                "field": "Description",
-                "excerpt": "the production and supply of small-scale renewable energy products, including solar, wind, and bioe"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.6005
-      },
-      {
-        "profile_id": 435,
-        "name": "BlueTec Vest",
-        "website": "bluetecvest.no",
-        "country": "no",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Solar Panel Manufacturing"
-              },
-              {
-                "field": "Description",
-                "excerpt": "n company engaged in the manufacturing of solar panel systems and renewable energy solutions, w"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.5962
-      },
-      {
-        "profile_id": 171,
-        "name": "Ventum Dynamics",
-        "website": "ventumdynamics.com",
-        "country": "no",
-        "structured_evidence": [
-          "employee_count: 14 (< 200)"
-        ],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Wind Turbine Installation Services"
-              },
-              {
-                "field": "Description",
-                "excerpt": "ngaged in the design and manufacturing of wind turbines for on-site energy production, storage, a"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.5942
-      },
-      {
-        "profile_id": 431,
-        "name": "Sembakken",
-        "website": "sembakken.dk",
-        "country": "dk",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Commercial Solar Energy Services"
-              },
-              {
-                "field": "Description",
-                "excerpt": "ged in the production and installation of solar energy systems, including photovoltaic panels an"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.594
-      },
-      {
-        "profile_id": 429,
-        "name": "BRF Vivstavarvsvägen",
-        "website": "vivstavarvsvagen.se",
-        "country": "se",
-        "structured_evidence": [
-          "year_founded: 2025 (> 2,018)"
-        ],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Solar Panel Manufacturing"
-              },
-              {
-                "field": "Description",
-                "excerpt": "zed in the production and installation of solar panels and related rooftop work, operating prima"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid"
-        ],
-        "semantic_similarity": 0.5884
-      },
-      {
-        "profile_id": 379,
-        "name": "Zakuro",
-        "website": "zakurobattery.com",
-        "country": "us",
-        "structured_evidence": [
-          "employee_count: 3 (< 200)"
-        ],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Renewable Energy Semiconductor Manufacturing"
-              },
-              {
-                "field": "Description",
-                "excerpt": "industry, with activities in hardware and renewable energy semiconductor manufacturing, and serves s"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.5857
-      },
-      {
-        "profile_id": 179,
-        "name": "windainergy",
-        "website": "windainergy.com",
-        "country": "se",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Local Renewable Energy Solutions"
-              },
-              {
-                "field": "Description",
-                "excerpt": "inergy AB is a Swedish company engaged in renewable energy solutions, with a focus on small-scale wi"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.5851
-      },
-      {
-        "profile_id": 210,
-        "name": "Ecopwr",
-        "website": "ecopwr.se",
-        "country": "se",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Solar Panel and Generator Retail"
-              },
-              {
-                "field": "Description",
-                "excerpt": "y solutions, focusing on products such as solar panels, power stations, solar generators, golf v"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.5849
-      },
-      {
-        "profile_id": 402,
-        "name": "Thyborøn Sydhavn 2 | Vestas-mølle",
-        "website": "thybsydhavnmolle-2.dk",
-        "country": "dk",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Wind Turbine Manufacturing"
-              },
-              {
-                "field": "Description",
-                "excerpt": "e manufacturing, maintenance, and sale of wind turbines, as well as the operation of a wind turbi"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.5812
-      },
-      {
-        "profile_id": 206,
-        "name": "Sol Industries",
-        "website": "sol-ind.com",
-        "country": "no",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Wind Turbine Installation Services"
-              },
-              {
-                "field": "Description",
-                "excerpt": "lopment and manufacturing of T-Vawt Micro Wind Turbines for the renewable energy sector."
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.5795
-      },
-      {
-        "profile_id": 418,
-        "name": "Sola Markis & Persienn",
-        "website": "solamarkis.se",
-        "country": "se",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Solar Panel Manufacturing"
-              },
-              {
-                "field": "Description",
-                "excerpt": "any engaged in the production and sale of solar panels and related products, with a focus on ren"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.578
-      },
-      {
-        "profile_id": 440,
-        "name": "IKM InWind",
-        "website": null,
-        "country": "no",
-        "structured_evidence": [
-          "year_founded: 2021 (> 2,018)"
-        ],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Field Service Support for Renewable Energy Infrastructure"
-              },
-              {
-                "field": "Description",
-                "excerpt": ", is a Norwegian company operating in the renewable energy sector, specializing in maintenance and i"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid"
-        ],
-        "semantic_similarity": 0.5771
-      },
-      {
-        "profile_id": 192,
-        "name": "Galileo Empower Finland",
-        "website": "galileoempower.fi",
-        "country": "fi",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Wind Turbine Manufacturing"
-              },
-              {
-                "field": "Description",
-                "excerpt": "land, is a Finnish company specialized in wind power development, including wind turbine manuf"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.5727
-      },
-      {
-        "profile_id": 199,
-        "name": "Sunnytek",
-        "website": "sunnytek.se",
-        "country": "se",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Solar Panel Manufacturing"
-              },
-              {
-                "field": "Target market",
-                "excerpt": "Renewable Energy"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.57
-      },
-      {
-        "profile_id": 185,
-        "name": "Carita och Torbjörn",
-        "website": "cktl.se",
-        "country": "se",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Renewable Energy Solutions"
-              },
-              {
-                "field": "Description",
-                "excerpt": "specialized in the production and sale of wind power equipment and related services."
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.5689
-      },
-      {
-        "profile_id": 417,
-        "name": "Enercon",
-        "website": null,
-        "country": "se",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Wind Turbine Manufacturing"
-              },
-              {
-                "field": "Description",
-                "excerpt": "Enercon is a Swedish wind turbine builder operating in the renewable energy"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.566
-      },
-      {
-        "profile_id": 174,
-        "name": "Tesla Ocean Turbine",
-        "website": "teslaoceanturbine.com",
-        "country": "se",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Tidal Energy System Development"
-              },
-              {
-                "field": "Description",
-                "excerpt": "Tesla Ocean Turbine is a Swedish renewable energy company specialized in the development an"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.5653
-      },
-      {
-        "profile_id": 198,
-        "name": "Pellbin Turbine",
-        "website": "pellbin.se",
-        "country": "se",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Ocean and Tidal Energy Production Solutions"
-              },
-              {
-                "field": "Description",
-                "excerpt": "Pellbin Turbine is a Swedish renewable energy technology company specialized in ocean a"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.565
-      },
-      {
-        "profile_id": 412,
-        "name": "David Nyren",
-        "website": "davidnyren.se",
-        "country": "se",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Solar Panel Manufacturing"
-              },
-              {
-                "field": "Description",
-                "excerpt": "zed in the production and installation of solar panels, as well as the provision of educational"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.5643
-      },
-      {
-        "profile_id": 202,
-        "name": "Fallorka",
-        "website": "fallorka.is",
-        "country": "is",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Wind Turbine Installation Services"
-              },
-              {
-                "field": "Description",
-                "excerpt": "specialized in the production and sale of renewable energy products, with a focus on wind turbines a"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.5624
-      },
-      {
-        "profile_id": 168,
-        "name": "Wave Dragon",
-        "website": "wavedragon.com",
-        "country": "dk",
-        "structured_evidence": [
-          "employee_count: 7 (< 200)"
-        ],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Wind Energy Turbine Manufacturing"
-              },
-              {
-                "field": "Description",
-                "excerpt": "wer plant solutions for the generation of renewable energy from wave and wind sources."
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.5557
-      },
-      {
-        "profile_id": 184,
-        "name": "Varmalämmitys",
-        "website": "varmalammitys.fi",
-        "country": "fi",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Renewable Energy Solutions"
-              },
-              {
-                "field": "Description",
-                "excerpt": "any operates as a service provider in the renewable energy sector, targeting municipal energy compan"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.5538
-      },
-      {
-        "profile_id": 194,
-        "name": "Teqniq",
-        "website": "teqniq.fi",
-        "country": "fi",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Wind Turbine Manufacturing Verification Services"
-              },
-              {
-                "field": "Description",
-                "excerpt": "aged in the production and utilization of renewable energy, with a focus on wind turbine technology"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.548
-      },
-      {
-        "profile_id": 403,
-        "name": "Climatico",
-        "website": "climatico.dk",
-        "country": "dk",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Solar Panel Production and Installation"
-              },
-              {
-                "field": "Description",
-                "excerpt": "ged in the production and installation of renewable energy solutions, including wind turbines, rainw"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "employee_count is missing or invalid",
-          "year_founded is missing or invalid"
-        ],
-        "semantic_similarity": 0.5442
-      },
-      {
-        "profile_id": 331,
-        "name": "E-Lyte",
-        "website": "e-lyte.de",
-        "country": "de",
-        "structured_evidence": [
-          "employee_count: 34 (< 200)",
-          "year_founded: 2019 (> 2,018)"
-        ],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "partial",
-            "evidence": [
-              {
-                "field": "Target market",
-                "excerpt": "Renewable Energy"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "Clean energy activity: partial evidence"
-        ],
-        "semantic_similarity": 0.5756
-      },
-      {
-        "profile_id": 348,
-        "name": "RJETech",
-        "website": "rjetech.com",
-        "country": "cn",
-        "structured_evidence": [
-          "employee_count: 2 (< 200)",
-          "year_founded: 2022 (> 2,018)"
-        ],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "partial",
-            "evidence": [
-              {
-                "field": "Target market",
-                "excerpt": "Renewable Energy"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "Clean energy activity: partial evidence"
-        ],
-        "semantic_similarity": 0.5739
-      },
-      {
-        "profile_id": 311,
-        "name": "WBS Mobility",
-        "website": "e-way24.pl",
-        "country": "pl",
-        "structured_evidence": [
-          "employee_count: 10 (< 200)",
-          "year_founded: 2025 (> 2,018)"
-        ],
-        "criteria": [
-          {
-            "criterion": "Clean energy activity",
-            "status": "partial",
-            "evidence": [
-              {
-                "field": "Target market",
-                "excerpt": "Renewable Energy"
-              }
-            ]
-          }
-        ],
-        "review_reasons": [
-          "Clean energy activity: partial evidence"
-        ],
-        "semantic_similarity": 0.5489
-      }
-    ]
+    "status": "matched",
+    "message": null
   },
   {
     "query": "Fast-growing fintech companies competing with traditional banks in Europe.",
@@ -7552,289 +6341,13 @@
       "mode": "hybrid",
       "model": "BAAI/bge-small-en-v1.5",
       "eligible_profiles": 305,
-      "shortlisted_profiles": 100
+      "shortlisted_profiles": 100,
+      "checked_profiles": 305
     },
     "qualified_count": 0,
-    "needs_review_count": 7,
     "qualified": [],
-    "needs_review": [
-      {
-        "profile_id": 56,
-        "name": "Phin",
-        "website": "phintech.de",
-        "country": "de",
-        "structured_evidence": [
-          "Primary address country: DE"
-        ],
-        "criteria": [
-          {
-            "criterion": "Fintech activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Mobile Banking Platform Development"
-              },
-              {
-                "field": "Description",
-                "excerpt": "The company provides a mobile banking platform that integrates multiple bank ac"
-              }
-            ]
-          },
-          {
-            "criterion": "Banking substitute or competing service",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Multi-Bank Account Integration Services"
-              },
-              {
-                "field": "Description",
-                "excerpt": "The company provides a mobile banking platform that integrates multiple bank ac"
-              }
-            ]
-          },
-          {
-            "criterion": "Growth evidence",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Growth evidence: missing evidence"
-        ],
-        "semantic_similarity": 0.6381
-      },
-      {
-        "profile_id": 58,
-        "name": "Folio",
-        "website": "folio.no",
-        "country": "no",
-        "structured_evidence": [
-          "Primary address country: NO"
-        ],
-        "criteria": [
-          {
-            "criterion": "Fintech activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Mobile Banking Application Services"
-              }
-            ]
-          },
-          {
-            "criterion": "Banking substitute or competing service",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Mobile Banking Application Services"
-              }
-            ]
-          },
-          {
-            "criterion": "Growth evidence",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Growth evidence: missing evidence"
-        ],
-        "semantic_similarity": 0.6473
-      },
-      {
-        "profile_id": 63,
-        "name": "European Pay",
-        "website": "european-pay.fr",
-        "country": "fr",
-        "structured_evidence": [
-          "Primary address country: FR"
-        ],
-        "criteria": [
-          {
-            "criterion": "Fintech activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Digital Payment Platform Development"
-              },
-              {
-                "field": "Description",
-                "excerpt": "mited, known as European Pay, is a French fintech company that develops and operates a digi"
-              }
-            ]
-          },
-          {
-            "criterion": "Banking substitute or competing service",
-            "status": "unverified",
-            "evidence": []
-          },
-          {
-            "criterion": "Growth evidence",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Banking substitute or competing service: missing evidence",
-          "Growth evidence: missing evidence"
-        ],
-        "semantic_similarity": 0.6648
-      },
-      {
-        "profile_id": 55,
-        "name": "New Payment Innovation",
-        "website": "npi.ie",
-        "country": "ie",
-        "structured_evidence": [
-          "Primary address country: IE"
-        ],
-        "criteria": [
-          {
-            "criterion": "Fintech activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Online Payment Gateway Integration"
-              },
-              {
-                "field": "Description",
-                "excerpt": "g card machine rentals, EPOS systems, and online payment gateways."
-              }
-            ]
-          },
-          {
-            "criterion": "Banking substitute or competing service",
-            "status": "unverified",
-            "evidence": []
-          },
-          {
-            "criterion": "Growth evidence",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Banking substitute or competing service: missing evidence",
-          "Growth evidence: missing evidence"
-        ],
-        "semantic_similarity": 0.6319
-      },
-      {
-        "profile_id": 285,
-        "name": "Tietoevry",
-        "website": "tietoevry.com",
-        "country": "fi",
-        "structured_evidence": [
-          "Primary address country: FI"
-        ],
-        "criteria": [
-          {
-            "criterion": "Fintech activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Description",
-                "excerpt": "r, pulp, paper, and packaging, as well as fintech and telecom sectors."
-              }
-            ]
-          },
-          {
-            "criterion": "Banking substitute or competing service",
-            "status": "unverified",
-            "evidence": []
-          },
-          {
-            "criterion": "Growth evidence",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Banking substitute or competing service: missing evidence",
-          "Growth evidence: missing evidence"
-        ],
-        "semantic_similarity": 0.6499
-      },
-      {
-        "profile_id": 46,
-        "name": "SkyHarvest",
-        "website": "skyharvest.eu",
-        "country": "at",
-        "structured_evidence": [
-          "Primary address country: AT"
-        ],
-        "criteria": [
-          {
-            "criterion": "Fintech activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Description",
-                "excerpt": "nance, focusing on integrating agri-tech, fintech, and insuretech to provide data-driven so"
-              }
-            ]
-          },
-          {
-            "criterion": "Banking substitute or competing service",
-            "status": "unverified",
-            "evidence": []
-          },
-          {
-            "criterion": "Growth evidence",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Banking substitute or competing service: missing evidence",
-          "Growth evidence: missing evidence"
-        ],
-        "semantic_similarity": 0.6361
-      },
-      {
-        "profile_id": 51,
-        "name": "Brink's Solutions Nederland",
-        "website": "brinks.nl",
-        "country": "nl",
-        "structured_evidence": [
-          "Primary address country: NL"
-        ],
-        "criteria": [
-          {
-            "criterion": "Fintech activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Online Payment Integration Services"
-              }
-            ]
-          },
-          {
-            "criterion": "Banking substitute or competing service",
-            "status": "unverified",
-            "evidence": []
-          },
-          {
-            "criterion": "Growth evidence",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Banking substitute or competing service: missing evidence",
-          "Growth evidence: missing evidence"
-        ],
-        "semantic_similarity": 0.6229
-      }
-    ]
+    "status": "no_match",
+    "message": "No companies in this catalog could be verified against all your criteria."
   },
   {
     "query": "E-commerce companies using Shopify or similar platforms",
@@ -7849,878 +6362,13 @@
       "mode": "hybrid",
       "model": "BAAI/bge-small-en-v1.5",
       "eligible_profiles": 477,
-      "shortlisted_profiles": 100
+      "shortlisted_profiles": 100,
+      "checked_profiles": 477
     },
     "qualified_count": 0,
-    "needs_review_count": 28,
     "qualified": [],
-    "needs_review": [
-      {
-        "profile_id": 215,
-        "name": "Walmart",
-        "website": "walmart.com",
-        "country": "us",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              },
-              {
-                "field": "Description",
-                "excerpt": "nt department stores, grocery stores, and online retail platforms."
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.6425
-      },
-      {
-        "profile_id": 242,
-        "name": "Lululemon",
-        "website": "lululemon.com",
-        "country": "us",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              },
-              {
-                "field": "Core offering",
-                "excerpt": "Online Apparel and Footwear Retail"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.6362
-      },
-      {
-        "profile_id": 220,
-        "name": "Forever 21",
-        "website": "forever21.com",
-        "country": "us",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              },
-              {
-                "field": "Core offering",
-                "excerpt": "Online Fashion Retail"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.6255
-      },
-      {
-        "profile_id": 235,
-        "name": "Decathlon",
-        "website": "decathlon.it",
-        "country": "it",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              },
-              {
-                "field": "Description",
-                "excerpt": "The company operates both physical and online stores, and provides additional services such as"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.6229
-      },
-      {
-        "profile_id": 224,
-        "name": "Coles",
-        "website": "coles.com.au",
-        "country": "au",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              },
-              {
-                "field": "Core offering",
-                "excerpt": "Online Grocery Retail and Delivery"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.6177
-      },
-      {
-        "profile_id": 216,
-        "name": "Dell Technologies",
-        "website": "dell.com",
-        "country": "au",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              },
-              {
-                "field": "Description",
-                "excerpt": ", and operates in the cloud computing and online retailing sectors."
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.6167
-      },
-      {
-        "profile_id": 228,
-        "name": "H&M Home",
-        "website": "hm.com",
-        "country": "kw",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              },
-              {
-                "field": "Description",
-                "excerpt": "H&M Home also manages an online shopping platform and is part of the H&M Group, wh"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.614
-      },
-      {
-        "profile_id": 225,
-        "name": "Hy-Vee",
-        "website": "hy-vee.com",
-        "country": "us",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              },
-              {
-                "field": "Core offering",
-                "excerpt": "Online Grocery Retail and Delivery"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.6085
-      },
-      {
-        "profile_id": 217,
-        "name": "The Home Depot",
-        "website": "homedepot.com",
-        "country": "us",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              },
-              {
-                "field": "Description",
-                "excerpt": "The company operates a network of big-box stores and e-commerce platforms, offering a broad range of products such"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.5981
-      },
-      {
-        "profile_id": 244,
-        "name": "Aotea Wellness",
-        "website": "aoteanz.com",
-        "country": "nz",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              },
-              {
-                "field": "Core offering",
-                "excerpt": "Online Wellness Product Retail"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.5908
-      },
-      {
-        "profile_id": 266,
-        "name": "Flextribe",
-        "website": "flextribe.co",
-        "country": "us",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              },
-              {
-                "field": "Description",
-                "excerpt": "cs, photo, and home décor industries, and operates through a direct-to-consumer e-commerce platform."
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.5884
-      },
-      {
-        "profile_id": 218,
-        "name": "US Foods",
-        "website": "usfoods.com",
-        "country": "us",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              },
-              {
-                "field": "Description",
-                "excerpt": "US Foods also offers e-commerce and business solutions, including digital"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.5849
-      },
-      {
-        "profile_id": 237,
-        "name": "Coop Sleep Goods",
-        "website": "coopsleepgoods.com",
-        "country": "us",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              },
-              {
-                "field": "Description",
-                "excerpt": "cooling technologies in its products and maintains an e-commerce platform."
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.5846
-      },
-      {
-        "profile_id": 245,
-        "name": "Aromas Coffee Roasters",
-        "website": "aromas.com.au",
-        "country": "au",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              },
-              {
-                "field": "Core offering",
-                "excerpt": "Online Coffee and Tea Retail"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.5809
-      },
-      {
-        "profile_id": 238,
-        "name": "PEZ Candy",
-        "website": "pez.com",
-        "country": "us",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              },
-              {
-                "field": "Core offering",
-                "excerpt": "Online Retail"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.5806
-      },
-      {
-        "profile_id": 241,
-        "name": "Harbor Freight",
-        "website": "harborfreight.com",
-        "country": "us",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              },
-              {
-                "field": "Description",
-                "excerpt": "operating a chain of retail stores and an e-commerce platform."
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.5717
-      },
-      {
-        "profile_id": 219,
-        "name": "Decathlon",
-        "website": "decathlon.com",
-        "country": "fr",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.6226
-      },
-      {
-        "profile_id": 231,
-        "name": "Produit en Bretagne",
-        "website": "produitenbretagne.bzh",
-        "country": "fr",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.6042
-      },
-      {
-        "profile_id": 229,
-        "name": "Avery",
-        "website": "avery.com",
-        "country": "us",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.5985
-      },
-      {
-        "profile_id": 240,
-        "name": "Toys\"R\"Us",
-        "website": "toysrus.com",
-        "country": "us",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.5919
-      },
-      {
-        "profile_id": 230,
-        "name": "Nespresso",
-        "website": "nespresso.com",
-        "country": "kr",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.5892
-      },
-      {
-        "profile_id": 223,
-        "name": "Gillette",
-        "website": "gillette.com",
-        "country": "us",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.5829
-      },
-      {
-        "profile_id": 227,
-        "name": "Dior",
-        "website": "dior.com",
-        "country": "fr",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Business model",
-                "excerpt": "E-commerce"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.5737
-      },
-      {
-        "profile_id": 48,
-        "name": "EasyKassa",
-        "website": "easykassa.at",
-        "country": "at",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "partial",
-            "evidence": [
-              {
-                "field": "Target market",
-                "excerpt": "E-commerce"
-              },
-              {
-                "field": "Description",
-                "excerpt": "hat operates as a service provider in the e-commerce and payment processing sector, offering o"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Online merchant activity: partial evidence",
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.6419
-      },
-      {
-        "profile_id": 276,
-        "name": "Telefónica Venture Builder",
-        "website": "telefonica.com",
-        "country": "es",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "partial",
-            "evidence": [
-              {
-                "field": "Target market",
-                "excerpt": "E-commerce"
-              },
-              {
-                "field": "Description",
-                "excerpt": "in sectors including financial services, e-commerce, media, entertainment, and logistics."
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Online merchant activity: partial evidence",
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.5917
-      },
-      {
-        "profile_id": 59,
-        "name": "Ariv Pay",
-        "website": "arivpay.com",
-        "country": "gb",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "partial",
-            "evidence": [
-              {
-                "field": "Target market",
-                "excerpt": "E-commerce"
-              },
-              {
-                "field": "Description",
-                "excerpt": "o businesses in sectors including retail, e-commerce, corporate, telecoms, hospitality, travel"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Online merchant activity: partial evidence",
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.5738
-      },
-      {
-        "profile_id": 63,
-        "name": "European Pay",
-        "website": "european-pay.fr",
-        "country": "fr",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "partial",
-            "evidence": [
-              {
-                "field": "Description",
-                "excerpt": "ding mobile recharges, bill payments, and online shopping, as well as a digital wallet service."
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Online merchant activity: partial evidence",
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.6023
-      },
-      {
-        "profile_id": 117,
-        "name": "Simplismart",
-        "website": "simplismart.ai",
-        "country": "in",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Online merchant activity",
-            "status": "partial",
-            "evidence": [
-              {
-                "field": "Target market",
-                "excerpt": "E-commerce"
-              }
-            ]
-          },
-          {
-            "criterion": "Use of a named commerce platform",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Online merchant activity: partial evidence",
-          "Use of a named commerce platform: missing evidence"
-        ],
-        "semantic_similarity": 0.5748
-      }
-    ]
+    "status": "no_match",
+    "message": "No companies in this catalog could be verified against all your criteria."
   },
   {
     "query": "Renewable energy equipment manufacturers in Scandinavia",
@@ -8739,10 +6387,10 @@
       "mode": "hybrid",
       "model": "BAAI/bge-small-en-v1.5",
       "eligible_profiles": 84,
-      "shortlisted_profiles": 84
+      "shortlisted_profiles": 84,
+      "checked_profiles": 84
     },
     "qualified_count": 39,
-    "needs_review_count": 14,
     "qualified": [
       {
         "profile_id": 193,
@@ -10252,464 +7900,8 @@
         "semantic_similarity": 0.7589
       }
     ],
-    "needs_review": [
-      {
-        "profile_id": 210,
-        "name": "Ecopwr",
-        "website": "ecopwr.se",
-        "country": "se",
-        "structured_evidence": [
-          "Primary address country: SE"
-        ],
-        "criteria": [
-          {
-            "criterion": "Renewable energy equipment",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Solar Panel and Generator Retail"
-              },
-              {
-                "field": "Description",
-                "excerpt": "y solutions, focusing on products such as solar panels, power stations, solar generators, golf v"
-              }
-            ]
-          },
-          {
-            "criterion": "Equipment manufacturing",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Equipment manufacturing: missing evidence"
-        ],
-        "semantic_similarity": 0.7949
-      },
-      {
-        "profile_id": 443,
-        "name": "Folksol",
-        "website": "folksol.se",
-        "country": "se",
-        "structured_evidence": [
-          "Primary address country: SE"
-        ],
-        "criteria": [
-          {
-            "criterion": "Renewable energy equipment",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Solar Panel Retail"
-              },
-              {
-                "field": "Description",
-                "excerpt": "ed in solar energy solutions, focusing on solar panels, smart batteries, and off-grid energy sys"
-              }
-            ]
-          },
-          {
-            "criterion": "Equipment manufacturing",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Equipment manufacturing: missing evidence"
-        ],
-        "semantic_similarity": 0.7901
-      },
-      {
-        "profile_id": 436,
-        "name": "Parkasol",
-        "website": "parkasol.se",
-        "country": "se",
-        "structured_evidence": [
-          "Primary address country: SE"
-        ],
-        "criteria": [
-          {
-            "criterion": "Renewable energy equipment",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Wind Turbine Integration Services"
-              },
-              {
-                "field": "Description",
-                "excerpt": "arking solutions, including carports with solar panels and charging stations."
-              }
-            ]
-          },
-          {
-            "criterion": "Equipment manufacturing",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Equipment manufacturing: missing evidence"
-        ],
-        "semantic_similarity": 0.7513
-      },
-      {
-        "profile_id": 172,
-        "name": "Rögle Vindkraftpark",
-        "website": null,
-        "country": "se",
-        "structured_evidence": [
-          "Primary address country: SE"
-        ],
-        "criteria": [
-          {
-            "criterion": "Renewable energy equipment",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Wind Turbine Construction"
-              },
-              {
-                "field": "Description",
-                "excerpt": "f solar energy equipment and a builder of wind turbines."
-              }
-            ]
-          },
-          {
-            "criterion": "Equipment manufacturing",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Equipment manufacturing: missing evidence"
-        ],
-        "semantic_similarity": 0.7284
-      },
-      {
-        "profile_id": 426,
-        "name": "Rögle Vindkraftpark",
-        "website": null,
-        "country": "se",
-        "structured_evidence": [
-          "Primary address country: SE"
-        ],
-        "criteria": [
-          {
-            "criterion": "Renewable energy equipment",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Wind Turbine Construction"
-              },
-              {
-                "field": "Description",
-                "excerpt": "f solar energy equipment and a builder of wind turbines."
-              }
-            ]
-          },
-          {
-            "criterion": "Equipment manufacturing",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Equipment manufacturing: missing evidence"
-        ],
-        "semantic_similarity": 0.7284
-      },
-      {
-        "profile_id": 214,
-        "name": "Fred. Olsen 1848",
-        "website": "fredolsen1848.com",
-        "country": "no",
-        "structured_evidence": [
-          "Primary address country: NO"
-        ],
-        "criteria": [
-          {
-            "criterion": "Renewable energy equipment",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Floating Wind Turbine Foundation Engineering"
-              },
-              {
-                "field": "Description",
-                "excerpt": "It also provides wind turbine generator installation and floating found"
-              }
-            ]
-          },
-          {
-            "criterion": "Equipment manufacturing",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Equipment manufacturing: missing evidence"
-        ],
-        "semantic_similarity": 0.7278
-      },
-      {
-        "profile_id": 183,
-        "name": "Texon",
-        "website": "texonsystems.com",
-        "country": "no",
-        "structured_evidence": [
-          "Primary address country: NO"
-        ],
-        "criteria": [
-          {
-            "criterion": "Renewable energy equipment",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Solar Panel Technology Integration"
-              },
-              {
-                "field": "Description",
-                "excerpt": "aged in solar energy solutions, including solar panels, wind turbines, and lithium-ion energy st"
-              }
-            ]
-          },
-          {
-            "criterion": "Equipment manufacturing",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Equipment manufacturing: missing evidence"
-        ],
-        "semantic_similarity": 0.7254
-      },
-      {
-        "profile_id": 425,
-        "name": "Againity",
-        "website": "againity.com",
-        "country": "se",
-        "structured_evidence": [
-          "Primary address country: SE"
-        ],
-        "criteria": [
-          {
-            "criterion": "Renewable energy equipment",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Solar Panel Heat Utilization Solutions"
-              },
-              {
-                "field": "Description",
-                "excerpt": ", industrial waste heat, geothermal heat, solar panels, landfill gas, waste management, and indu"
-              }
-            ]
-          },
-          {
-            "criterion": "Equipment manufacturing",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Equipment manufacturing: missing evidence"
-        ],
-        "semantic_similarity": 0.7246
-      },
-      {
-        "profile_id": 190,
-        "name": "World Wide Wind",
-        "website": "worldwidewind.no",
-        "country": "no",
-        "structured_evidence": [
-          "Primary address country: NO"
-        ],
-        "criteria": [
-          {
-            "criterion": "Renewable energy equipment",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Wind Turbine Technology Deployment"
-              },
-              {
-                "field": "Description",
-                "excerpt": "The company also operates as a wind turbine builder and is involved in technical coop"
-              }
-            ]
-          },
-          {
-            "criterion": "Equipment manufacturing",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Equipment manufacturing: missing evidence"
-        ],
-        "semantic_similarity": 0.7197
-      },
-      {
-        "profile_id": 189,
-        "name": "Sowin Power",
-        "website": "sowinpower.no",
-        "country": "no",
-        "structured_evidence": [
-          "Primary address country: NO"
-        ],
-        "criteria": [
-          {
-            "criterion": "Renewable energy equipment",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Description",
-                "excerpt": "The company combines solar panels, wind turbines, and used electric car bat"
-              }
-            ]
-          },
-          {
-            "criterion": "Equipment manufacturing",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Equipment manufacturing: missing evidence"
-        ],
-        "semantic_similarity": 0.7585
-      },
-      {
-        "profile_id": 211,
-        "name": "DEIF",
-        "website": "deif.com",
-        "country": "dk",
-        "structured_evidence": [
-          "Primary address country: DK"
-        ],
-        "criteria": [
-          {
-            "criterion": "Renewable energy equipment",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Wind Turbine Control System Development"
-              }
-            ]
-          },
-          {
-            "criterion": "Equipment manufacturing",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Equipment manufacturing: missing evidence"
-        ],
-        "semantic_similarity": 0.7334
-      },
-      {
-        "profile_id": 168,
-        "name": "Wave Dragon",
-        "website": "wavedragon.com",
-        "country": "dk",
-        "structured_evidence": [
-          "Primary address country: DK"
-        ],
-        "criteria": [
-          {
-            "criterion": "Renewable energy equipment",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Description",
-                "excerpt": "nology platforms that integrate hydro and wind turbines, offering scalable solutions for utility-"
-              }
-            ]
-          },
-          {
-            "criterion": "Equipment manufacturing",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Equipment manufacturing: missing evidence"
-        ],
-        "semantic_similarity": 0.7276
-      },
-      {
-        "profile_id": 406,
-        "name": "Fastnet",
-        "website": "fastnet.se",
-        "country": "se",
-        "structured_evidence": [
-          "Primary address country: SE"
-        ],
-        "criteria": [
-          {
-            "criterion": "Renewable energy equipment",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Description",
-                "excerpt": "and the company supplies products such as solar panels, wind turbines, biogas systems, and hydro"
-              }
-            ]
-          },
-          {
-            "criterion": "Equipment manufacturing",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Equipment manufacturing: missing evidence"
-        ],
-        "semantic_similarity": 0.7266
-      },
-      {
-        "profile_id": 409,
-        "name": "Effecta Energy Solutions",
-        "website": "effecta.se",
-        "country": "se",
-        "structured_evidence": [
-          "Primary address country: SE"
-        ],
-        "criteria": [
-          {
-            "criterion": "Renewable energy equipment",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Description",
-                "excerpt": "rovides solar energy solutions, including solar panels, battery storage, and heating systems, as"
-              }
-            ]
-          },
-          {
-            "criterion": "Equipment manufacturing",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Equipment manufacturing: missing evidence"
-        ],
-        "semantic_similarity": 0.701
-      }
-    ]
+    "status": "matched",
+    "message": null
   },
   {
     "query": "Companies that manufacture or supply critical components for electric vehicle battery production",
@@ -10724,10 +7916,10 @@
       "mode": "hybrid",
       "model": "BAAI/bge-small-en-v1.5",
       "eligible_profiles": 477,
-      "shortlisted_profiles": 100
+      "shortlisted_profiles": 100,
+      "checked_profiles": 100
     },
     "qualified_count": 24,
-    "needs_review_count": 18,
     "qualified": [
       {
         "profile_id": 348,
@@ -11618,547 +8810,7 @@
         "semantic_similarity": 0.7199
       }
     ],
-    "needs_review": [
-      {
-        "profile_id": 344,
-        "name": "FeovaEnergy",
-        "website": "feovaenergy.com",
-        "country": "sg",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Manufacture or supply of a battery component",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Cathode Materials Manufacturing"
-              },
-              {
-                "field": "Description",
-                "excerpt": "ithium battery materials, with a focus on cathode and anode production technology, lithium carbonate, and lithiu"
-              }
-            ]
-          },
-          {
-            "criterion": "Electric vehicle application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Electric vehicle application: missing evidence"
-        ],
-        "semantic_similarity": 0.7372
-      },
-      {
-        "profile_id": 343,
-        "name": "RUSTOR",
-        "website": "russianstorage.ru",
-        "country": "ru",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Manufacture or supply of a battery component",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Lithium-Ion Battery Cathode Material Manufacturing"
-              },
-              {
-                "field": "Description",
-                "excerpt": "an company engaged in the development and production of cathode materials based on complex oxides of lith"
-              }
-            ]
-          },
-          {
-            "criterion": "Electric vehicle application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Electric vehicle application: missing evidence"
-        ],
-        "semantic_similarity": 0.7156
-      },
-      {
-        "profile_id": 342,
-        "name": "Rongbai Lithium Battery",
-        "website": "ronbaymat.com",
-        "country": "cn",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Manufacture or supply of a battery component",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Lithium Battery Cathode Materials Sales and Distribution"
-              },
-              {
-                "field": "Description",
-                "excerpt": "specialized in the research, development, production, and sales of lithium battery cathode materials."
-              }
-            ]
-          },
-          {
-            "criterion": "Electric vehicle application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Electric vehicle application: missing evidence"
-        ],
-        "semantic_similarity": 0.7141
-      },
-      {
-        "profile_id": 373,
-        "name": "Hunan TianTai TianRun New Energy Technology",
-        "website": "tttrnet.com",
-        "country": "cn",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Manufacture or supply of a battery component",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Lithium-Ion Battery Cathode Material Production"
-              },
-              {
-                "field": "Description",
-                "excerpt": ", is a Chinese company specialized in the production of lithium-ion battery cathode material precursors, particularly lithium"
-              }
-            ]
-          },
-          {
-            "criterion": "Electric vehicle application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Electric vehicle application: missing evidence"
-        ],
-        "semantic_similarity": 0.7113
-      },
-      {
-        "profile_id": 361,
-        "name": "BASF Shanshan Battery Materials",
-        "website": null,
-        "country": "cn",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Manufacture or supply of a battery component",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Lithium Battery Cathode Materials Sales and Distribution"
-              },
-              {
-                "field": "Description",
-                "excerpt": "pecializing in the research, development, production, and sales of lithium battery cathode materials."
-              }
-            ]
-          },
-          {
-            "criterion": "Electric vehicle application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Electric vehicle application: missing evidence"
-        ],
-        "semantic_similarity": 0.6971
-      },
-      {
-        "profile_id": 354,
-        "name": "Hunan Yueneng New Energy Battery Material Co., Ltd.",
-        "website": "hunanyuneng.com",
-        "country": "cn",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Manufacture or supply of a battery component",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Ternary Cathode Material Manufacturing"
-              },
-              {
-                "field": "Description",
-                "excerpt": "nese company specialized in the research, production, and sales of lithium-ion battery cathode materials, with a primary focus on lithiu"
-              }
-            ]
-          },
-          {
-            "criterion": "Electric vehicle application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Electric vehicle application: missing evidence"
-        ],
-        "semantic_similarity": 0.6943
-      },
-      {
-        "profile_id": 371,
-        "name": "Shanshan Technology",
-        "website": "shanshan.fi",
-        "country": "fi",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Manufacture or supply of a battery component",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Lithium Battery Anode Materials Manufacturing"
-              },
-              {
-                "field": "Description",
-                "excerpt": "logy, is a Finnish company engaged in the manufacturing and supply of lithium battery anode materials."
-              }
-            ]
-          },
-          {
-            "criterion": "Electric vehicle application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Electric vehicle application: missing evidence"
-        ],
-        "semantic_similarity": 0.6932
-      },
-      {
-        "profile_id": 372,
-        "name": "Shan Shan Technology",
-        "website": "shanshantech.com",
-        "country": "cn",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Manufacture or supply of a battery component",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Lithium-Ion Battery Anode Materials Global Distribution"
-              },
-              {
-                "field": "Description",
-                "excerpt": "logy company specialized in the research, production, and sales of lithium-ion battery anode materials."
-              }
-            ]
-          },
-          {
-            "criterion": "Electric vehicle application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Electric vehicle application: missing evidence"
-        ],
-        "semantic_similarity": 0.6871
-      },
-      {
-        "profile_id": 352,
-        "name": "BTR New Material Group",
-        "website": null,
-        "country": "cn",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Manufacture or supply of a battery component",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Lithium-Ion Anode Material Manufacturing"
-              },
-              {
-                "field": "Description",
-                "excerpt": "DBA BTR New Material Group, is a Chinese manufacturer specialized in the production and sales of cathode and anode materials for lithium-ion batte"
-              }
-            ]
-          },
-          {
-            "criterion": "Electric vehicle application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Electric vehicle application: missing evidence"
-        ],
-        "semantic_similarity": 0.6865
-      },
-      {
-        "profile_id": 365,
-        "name": "Shenzhen Atsm Energy",
-        "website": "atsmlab.en.alibaba.com",
-        "country": "cn",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Manufacture or supply of a battery component",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Sodium Battery Anode Materials Manufacturing"
-              }
-            ]
-          },
-          {
-            "criterion": "Electric vehicle application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Electric vehicle application: missing evidence"
-        ],
-        "semantic_similarity": 0.7343
-      },
-      {
-        "profile_id": 341,
-        "name": "Hisun",
-        "website": "thehisun.com",
-        "country": "us",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Manufacture or supply of a battery component",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Lithium Ion Battery Electrolyte Manufacturing"
-              }
-            ]
-          },
-          {
-            "criterion": "Electric vehicle application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Electric vehicle application: missing evidence"
-        ],
-        "semantic_similarity": 0.7258
-      },
-      {
-        "profile_id": 351,
-        "name": "POLYENTECH",
-        "website": "polyentech.com",
-        "country": "cn",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Manufacture or supply of a battery component",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Lithium-Rich Mn-Based Cathode Manufacturing"
-              }
-            ]
-          },
-          {
-            "criterion": "Electric vehicle application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Electric vehicle application: missing evidence"
-        ],
-        "semantic_similarity": 0.7252
-      },
-      {
-        "profile_id": 331,
-        "name": "E-Lyte",
-        "website": "e-lyte.de",
-        "country": "de",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Manufacture or supply of a battery component",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Sodium-Ion Battery Electrolyte Manufacturing"
-              }
-            ]
-          },
-          {
-            "criterion": "Electric vehicle application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Electric vehicle application: missing evidence"
-        ],
-        "semantic_similarity": 0.7211
-      },
-      {
-        "profile_id": 353,
-        "name": "Zhejiang Shengmei Lithium Battery Materials",
-        "website": "zjsmld.com",
-        "country": "cn",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Manufacture or supply of a battery component",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Lithium-Ion Battery Electrolyte Additive Production"
-              }
-            ]
-          },
-          {
-            "criterion": "Electric vehicle application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Electric vehicle application: missing evidence"
-        ],
-        "semantic_similarity": 0.718
-      },
-      {
-        "profile_id": 332,
-        "name": "Wanbang New Energy",
-        "website": "scusne.com",
-        "country": "cn",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Manufacture or supply of a battery component",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Cathode Material Manufacturing"
-              }
-            ]
-          },
-          {
-            "criterion": "Electric vehicle application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Electric vehicle application: missing evidence"
-        ],
-        "semantic_similarity": 0.716
-      },
-      {
-        "profile_id": 374,
-        "name": "Indonesia BTR New Energy Material",
-        "website": null,
-        "country": "id",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Manufacture or supply of a battery component",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Nano Carbon Cathode Manufacturing"
-              }
-            ]
-          },
-          {
-            "criterion": "Electric vehicle application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Electric vehicle application: missing evidence"
-        ],
-        "semantic_similarity": 0.6937
-      },
-      {
-        "profile_id": 355,
-        "name": "Nanjing Blue Solid New Energy",
-        "website": "liongo.com.cn",
-        "country": "cn",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Manufacture or supply of a battery component",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Sodium-Ion Battery Electrolyte Manufacturing"
-              }
-            ]
-          },
-          {
-            "criterion": "Electric vehicle application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Electric vehicle application: missing evidence"
-        ],
-        "semantic_similarity": 0.6747
-      },
-      {
-        "profile_id": 376,
-        "name": "You Shan Technology",
-        "website": "youshan.com",
-        "country": "cn",
-        "structured_evidence": [],
-        "criteria": [
-          {
-            "criterion": "Manufacture or supply of a battery component",
-            "status": "supported",
-            "evidence": [
-              {
-                "field": "Core offering",
-                "excerpt": "Lithium-Manganese-Iron-Phosphate Cathode Manufacturing"
-              }
-            ]
-          },
-          {
-            "criterion": "Electric vehicle application",
-            "status": "unverified",
-            "evidence": []
-          }
-        ],
-        "review_reasons": [
-          "Electric vehicle application: missing evidence"
-        ],
-        "semantic_similarity": 0.665
-      }
-    ]
+    "status": "matched",
+    "message": null
   }
 ]

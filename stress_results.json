@@ -49,11 +49,29 @@
     {
       "query": "Who makes food and drinks in France?",
       "expected_topic": "food",
-      "status": "unsupported"
+      "parsed_topic": "food",
+      "status": "matched",
+      "qualified": 20,
+      "known_positives_qualified": 10,
+      "known_positives": 10
     },
     {
       "query": "Which firms help cosmetics brands source their packaging?",
       "expected_topic": "packaging",
+      "parsed_topic": "packaging",
+      "status": "matched",
+      "qualified": 20,
+      "known_positives_qualified": 13,
+      "known_positives": 13
+    },
+    {
+      "query": "Online stores in Romania with purple logos",
+      "expected_topic": "online_stores",
+      "status": "unsupported"
+    },
+    {
+      "query": "Logistics companies in Germany and Romania",
+      "expected_topic": "logistics",
       "status": "unsupported"
     }
   ],
@@ -151,7 +169,7 @@
       "exhaustive_qualified_retained": 155,
       "judged_qualified": 89,
       "judged_qualified_retained": 72,
-      "median_of_query_medians_post_embedding_ms": 5.579,
+      "median_of_query_medians_post_embedding_ms": 5.296,
       "queries": [
         {
           "topic": "logistics",
@@ -160,7 +178,7 @@
           "exhaustive_qualified_retained": 4,
           "judged_qualified": 3,
           "judged_qualified_retained": 3,
-          "median_post_embedding_ms": 4.686
+          "median_post_embedding_ms": 4.681
         },
         {
           "topic": "software",
@@ -169,7 +187,7 @@
           "exhaustive_qualified_retained": 10,
           "judged_qualified": 2,
           "judged_qualified_retained": 2,
-          "median_post_embedding_ms": 6.181
+          "median_post_embedding_ms": 5.91
         },
         {
           "topic": "food",
@@ -178,7 +196,7 @@
           "exhaustive_qualified_retained": 20,
           "judged_qualified": 10,
           "judged_qualified_retained": 10,
-          "median_post_embedding_ms": 2.942
+          "median_post_embedding_ms": 3.183
         },
         {
           "topic": "packaging",
@@ -187,7 +205,7 @@
           "exhaustive_qualified_retained": 17,
           "judged_qualified": 13,
           "judged_qualified_retained": 11,
-          "median_post_embedding_ms": 7.282
+          "median_post_embedding_ms": 10.178
         },
         {
           "topic": "construction",
@@ -196,7 +214,7 @@
           "exhaustive_qualified_retained": 20,
           "judged_qualified": 9,
           "judged_qualified_retained": 9,
-          "median_post_embedding_ms": 3.95
+          "median_post_embedding_ms": 3.796
         },
         {
           "topic": "pharma",
@@ -205,7 +223,7 @@
           "exhaustive_qualified_retained": 25,
           "judged_qualified": 11,
           "judged_qualified_retained": 10,
-          "median_post_embedding_ms": 2.677
+          "median_post_embedding_ms": 3.152
         },
         {
           "topic": "hr_saas",
@@ -214,7 +232,7 @@
           "exhaustive_qualified_retained": 25,
           "judged_qualified": 12,
           "judged_qualified_retained": 8,
-          "median_post_embedding_ms": 7.796
+          "median_post_embedding_ms": 7.601
         },
         {
           "topic": "clean_energy",
@@ -223,7 +241,7 @@
           "exhaustive_qualified_retained": 5,
           "judged_qualified": 8,
           "judged_qualified_retained": 5,
-          "median_post_embedding_ms": 3.791
+          "median_post_embedding_ms": 3.783
         },
         {
           "topic": "fintech",
@@ -232,7 +250,7 @@
           "exhaustive_qualified_retained": 0,
           "judged_qualified": 0,
           "judged_qualified_retained": 0,
-          "median_post_embedding_ms": 13.31
+          "median_post_embedding_ms": 12.663
         },
         {
           "topic": "commerce",
@@ -241,7 +259,7 @@
           "exhaustive_qualified_retained": 0,
           "judged_qualified": 0,
           "judged_qualified_retained": 0,
-          "median_post_embedding_ms": 12.301
+          "median_post_embedding_ms": 18.813
         },
         {
           "topic": "renewables",
@@ -250,7 +268,7 @@
           "exhaustive_qualified_retained": 14,
           "judged_qualified": 8,
           "judged_qualified_retained": 4,
-          "median_post_embedding_ms": 4.977
+          "median_post_embedding_ms": 4.597
         },
         {
           "topic": "battery",
@@ -259,7 +277,7 @@
           "exhaustive_qualified_retained": 15,
           "judged_qualified": 13,
           "judged_qualified_retained": 10,
-          "median_post_embedding_ms": 14.162
+          "median_post_embedding_ms": 36.535
         }
       ]
     },
@@ -270,7 +288,7 @@
       "exhaustive_qualified_retained": 219,
       "judged_qualified": 89,
       "judged_qualified_retained": 84,
-      "median_of_query_medians_post_embedding_ms": 9.274,
+      "median_of_query_medians_post_embedding_ms": 8.786,
       "queries": [
         {
           "topic": "logistics",
@@ -279,7 +297,7 @@
           "exhaustive_qualified_retained": 4,
           "judged_qualified": 3,
           "judged_qualified_retained": 3,
-          "median_post_embedding_ms": 4.803
+          "median_post_embedding_ms": 4.831
         },
         {
           "topic": "software",
@@ -288,7 +306,7 @@
           "exhaustive_qualified_retained": 10,
           "judged_qualified": 2,
           "judged_qualified_retained": 2,
-          "median_post_embedding_ms": 8.75
+          "median_post_embedding_ms": 8.596
         },
         {
           "topic": "food",
@@ -297,7 +315,7 @@
           "exhaustive_qualified_retained": 20,
           "judged_qualified": 10,
           "judged_qualified_retained": 10,
-          "median_post_embedding_ms": 6.352
+          "median_post_embedding_ms": 6.078
         },
         {
           "topic": "packaging",
@@ -306,7 +324,7 @@
           "exhaustive_qualified_retained": 20,
           "judged_qualified": 13,
           "judged_qualified_retained": 13,
-          "median_post_embedding_ms": 18.166
+          "median_post_embedding_ms": 22.884
         },
         {
           "topic": "construction",
@@ -315,7 +333,7 @@
           "exhaustive_qualified_retained": 20,
           "judged_qualified": 9,
           "judged_qualified_retained": 9,
-          "median_post_embedding_ms": 8.016
+          "median_post_embedding_ms": 7.714
         },
         {
           "topic": "pharma",
@@ -324,7 +342,7 @@
           "exhaustive_qualified_retained": 34,
           "judged_qualified": 11,
           "judged_qualified_retained": 11,
-          "median_post_embedding_ms": 4.693
+          "median_post_embedding_ms": 5.335
         },
         {
           "topic": "hr_saas",
@@ -333,7 +351,7 @@
           "exhaustive_qualified_retained": 49,
           "judged_qualified": 12,
           "judged_qualified_retained": 12,
-          "median_post_embedding_ms": 14.488
+          "median_post_embedding_ms": 14.736
         },
         {
           "topic": "clean_energy",
@@ -342,7 +360,7 @@
           "exhaustive_qualified_retained": 11,
           "judged_qualified": 8,
           "judged_qualified_retained": 7,
-          "median_post_embedding_ms": 5.955
+          "median_post_embedding_ms": 5.715
         },
         {
           "topic": "fintech",
@@ -351,7 +369,7 @@
           "exhaustive_qualified_retained": 0,
           "judged_qualified": 0,
           "judged_qualified_retained": 0,
-          "median_post_embedding_ms": 22.763
+          "median_post_embedding_ms": 23.817
         },
         {
           "topic": "commerce",
@@ -360,7 +378,7 @@
           "exhaustive_qualified_retained": 0,
           "judged_qualified": 0,
           "judged_qualified_retained": 0,
-          "median_post_embedding_ms": 24.337
+          "median_post_embedding_ms": 37.953
         },
         {
           "topic": "renewables",
@@ -369,7 +387,7 @@
           "exhaustive_qualified_retained": 29,
           "judged_qualified": 8,
           "judged_qualified_retained": 5,
-          "median_post_embedding_ms": 9.799
+          "median_post_embedding_ms": 8.976
         },
         {
           "topic": "battery",
@@ -378,7 +396,7 @@
           "exhaustive_qualified_retained": 22,
           "judged_qualified": 13,
           "judged_qualified_retained": 12,
-          "median_post_embedding_ms": 28.186
+          "median_post_embedding_ms": 52.178
         }
       ]
     },
@@ -389,7 +407,7 @@
       "exhaustive_qualified_retained": 239,
       "judged_qualified": 89,
       "judged_qualified_retained": 89,
-      "median_of_query_medians_post_embedding_ms": 14.945,
+      "median_of_query_medians_post_embedding_ms": 14.704,
       "queries": [
         {
           "topic": "logistics",
@@ -398,7 +416,7 @@
           "exhaustive_qualified_retained": 4,
           "judged_qualified": 3,
           "judged_qualified_retained": 3,
-          "median_post_embedding_ms": 4.913
+          "median_post_embedding_ms": 4.791
         },
         {
           "topic": "software",
@@ -407,7 +425,7 @@
           "exhaustive_qualified_retained": 10,
           "judged_qualified": 2,
           "judged_qualified_retained": 2,
-          "median_post_embedding_ms": 8.795
+          "median_post_embedding_ms": 8.802
         },
         {
           "topic": "food",
@@ -416,7 +434,7 @@
           "exhaustive_qualified_retained": 20,
           "judged_qualified": 10,
           "judged_qualified_retained": 10,
-          "median_post_embedding_ms": 5.973
+          "median_post_embedding_ms": 6.234
         },
         {
           "topic": "packaging",
@@ -425,7 +443,7 @@
           "exhaustive_qualified_retained": 20,
           "judged_qualified": 13,
           "judged_qualified_retained": 13,
-          "median_post_embedding_ms": 40.84
+          "median_post_embedding_ms": 51.837
         },
         {
           "topic": "construction",
@@ -434,7 +452,7 @@
           "exhaustive_qualified_retained": 20,
           "judged_qualified": 9,
           "judged_qualified_retained": 9,
-          "median_post_embedding_ms": 8.621
+          "median_post_embedding_ms": 9.991
         },
         {
           "topic": "pharma",
@@ -443,7 +461,7 @@
           "exhaustive_qualified_retained": 34,
           "judged_qualified": 11,
           "judged_qualified_retained": 11,
-          "median_post_embedding_ms": 4.659
+          "median_post_embedding_ms": 4.92
         },
         {
           "topic": "hr_saas",
@@ -452,7 +470,7 @@
           "exhaustive_qualified_retained": 50,
           "judged_qualified": 12,
           "judged_qualified_retained": 12,
-          "median_post_embedding_ms": 31.845
+          "median_post_embedding_ms": 33.55
         },
         {
           "topic": "clean_energy",
@@ -461,7 +479,7 @@
           "exhaustive_qualified_retained": 18,
           "judged_qualified": 8,
           "judged_qualified_retained": 8,
-          "median_post_embedding_ms": 12.867
+          "median_post_embedding_ms": 11.979
         },
         {
           "topic": "fintech",
@@ -470,7 +488,7 @@
           "exhaustive_qualified_retained": 0,
           "judged_qualified": 0,
           "judged_qualified_retained": 0,
-          "median_post_embedding_ms": 44.575
+          "median_post_embedding_ms": 44.024
         },
         {
           "topic": "commerce",
@@ -479,7 +497,7 @@
           "exhaustive_qualified_retained": 0,
           "judged_qualified": 0,
           "judged_qualified_retained": 0,
-          "median_post_embedding_ms": 48.589
+          "median_post_embedding_ms": 72.316
         },
         {
           "topic": "renewables",
@@ -488,7 +506,7 @@
           "exhaustive_qualified_retained": 39,
           "judged_qualified": 8,
           "judged_qualified_retained": 8,
-          "median_post_embedding_ms": 17.023
+          "median_post_embedding_ms": 17.429
         },
         {
           "topic": "battery",
@@ -497,7 +515,7 @@
           "exhaustive_qualified_retained": 24,
           "judged_qualified": 13,
           "judged_qualified_retained": 13,
-          "median_post_embedding_ms": 59.937
+          "median_post_embedding_ms": 64.122
         }
       ]
     }

@@ -8,13 +8,13 @@ const download = document.getElementById("download");
 const errorBox = document.getElementById("query-error");
 const list = document.getElementById("company-list");
 const listStatus = document.getElementById("list-status");
-const filters = [...document.querySelectorAll("[data-filter]")];
+const suggestionList = document.getElementById("suggestions");
 const number = new Intl.NumberFormat("en");
 const countries = new Intl.DisplayNames(["en"], {type: "region"});
-const groupLabels = {qualified: "Qualified", needs_review: "Needs review"};
 
 let current = null;
-let selectedFilter = "all";
+let suggestionTimer;
+let suggestionRequest;
 
 function node(tag, className, text) {
   const element = document.createElement(tag);
@@ -23,7 +23,7 @@ function node(tag, className, text) {
   return element;
 }
 
-function renderCompany(profile, group) {
+function renderCompany(profile) {
   const entry = node("details", "company");
   const summary = node("summary");
   const identity = node("span", "company-title");
@@ -33,7 +33,7 @@ function renderCompany(profile, group) {
                   node("span", "company-meta", meta.join(" · ")));
   const chevron = node("span", "chevron", "›");
   chevron.setAttribute("aria-hidden", "true");
-  summary.append(identity, node("span", "badge " + group, groupLabels[group]), chevron);
+  summary.append(identity, node("span", "badge qualified", "Qualified"), chevron);
   entry.append(summary);
 
   entry.addEventListener("toggle", () => {
@@ -42,15 +42,7 @@ function renderCompany(profile, group) {
     if (typeof profile.semantic_similarity === "number") {
       details.append(node("p", "hint", "Retrieval cosine similarity: " + profile.semantic_similarity.toFixed(3)));
     }
-    appendList(details, "Reasons to review", profile.review_reasons);
     appendList(details, "Structured evidence", profile.structured_evidence);
-    if (profile.profile_excerpt) {
-      details.append(node("h3", "", "Profile excerpt"), node("p", "", profile.profile_excerpt));
-    }
-    if (!profile.criteria.length) {
-      entry.append(details);
-      return;
-    }
     details.append(node("h3", "", "Business criteria"));
     const criteria = node("div", "criteria");
     for (const criterion of profile.criteria) {
@@ -80,39 +72,32 @@ function appendList(container, title, items) {
 }
 
 function renderList() {
-  for (const filter of filters) {
-    filter.setAttribute("aria-pressed", String(filter.dataset.filter === selectedFilter));
-  }
   if (!current) return;
-  const groups = selectedFilter === "all" ? Object.keys(groupLabels) : [selectedFilter];
-  const results = groups.flatMap(group => current[group].map(profile => renderCompany(profile, group)));
+  const results = current.qualified.map(renderCompany);
   list.replaceChildren(...results);
-  if (results.length) {
-    listStatus.textContent = "Showing " + number.format(results.length) + (results.length === 1 ? " result" : " results");
-  } else {
-    const alternatives = selectedFilter === "qualified" && current.needs_review_count > 0;
-    listStatus.textContent = alternatives
-      ? "No qualified companies. Choose Needs review to see candidates."
-      : "No companies in this view.";
-  }
+  listStatus.textContent = current.message || (
+    "Showing " + number.format(results.length) + (results.length === 1 ? " result" : " results")
+  );
 }
 
 function showResults(result) {
   current = result;
-  selectedFilter = "all";
   document.getElementById("scanned").textContent = number.format(result.profiles_scanned);
   document.getElementById("qualified-count").textContent = number.format(result.qualified_count);
-  document.getElementById("review-count").textContent = number.format(result.needs_review_count);
+  document.getElementById("checked-count").textContent = number.format(result.retrieval.checked_profiles);
   document.getElementById("active-query").textContent = result.query;
   const retrieval = result.retrieval;
-  const checked = number.format(retrieval.shortlisted_profiles) + " candidates checked for evidence";
+  const checked = number.format(retrieval.checked_profiles) + " candidates checked for evidence";
   const descriptions = {
     hybrid: "Semantic retrieval · " + checked,
     rules: "Rules mode · " + checked,
-    semantic_only: "Semantic search only · Query criteria are unverified",
+    unavailable: "",
   };
   document.getElementById("retrieval-status").textContent = descriptions[retrieval.mode];
-  download.disabled = false;
+  if (result.status === "unsupported" && result.unsupported_detail.startsWith("Unverified requirement:")) {
+    document.getElementById("retrieval-status").textContent = result.unsupported_detail;
+  }
+  download.disabled = result.status === "unsupported";
   renderList();
 }
 
@@ -153,31 +138,73 @@ async function runQuery(event) {
   }
 }
 
+
+function renderSuggestions(options) {
+  suggestionList.replaceChildren();
+  if (!options.length) return;
+  suggestionList.append(node("p", "hint", "Suggested searches"));
+  for (const option of options) {
+    const button = node("button", "suggestion");
+    button.type = "button";
+    button.append(node("strong", "", option.query));
+    if (option.kind === "broader") {
+      button.append(node("span", "hint", "Broader search · " + option.explanation));
+    }
+    button.addEventListener("click", () => {
+      queryInput.value = option.query;
+      queryInput.dispatchEvent(new Event("input"));
+      queryInput.focus();
+    });
+    suggestionList.append(button);
+  }
+}
+
+function scheduleSuggestions() {
+  clearTimeout(suggestionTimer);
+  suggestionRequest?.abort();
+  renderSuggestions([]);
+  const query = queryInput.value.trim();
+  if (query.length < 3) return;
+  suggestionTimer = setTimeout(async () => {
+    const request = new AbortController();
+    suggestionRequest = request;
+    try {
+      const response = await fetch("/api/suggestions", {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({query}), signal: request.signal,
+      });
+      if (!response.ok) return;
+      const {suggestions} = await response.json();
+      if (!request.signal.aborted && queryInput.value.trim() === query) {
+        renderSuggestions(suggestions);
+      }
+    } catch (error) {
+      if (error.name !== "AbortError" && queryInput.value.trim() === query) renderSuggestions([]);
+    }
+  }, 300);
+}
+
 form.addEventListener("submit", runQuery);
 queryInput.addEventListener("input", () => {
   errorBox.textContent = "";
   queryInput.removeAttribute("aria-invalid");
   if (examples.value !== queryInput.value) examples.value = "";
+  scheduleSuggestions();
 });
 examples.addEventListener("change", () => {
   if (!examples.value) return;
   queryInput.value = examples.value;
   queryInput.removeAttribute("aria-invalid");
   errorBox.textContent = "";
+  scheduleSuggestions();
 });
-for (const filter of filters) {
-  filter.addEventListener("click", () => {
-    selectedFilter = filter.dataset.filter;
-    renderList();
-  });
-}
 download.addEventListener("click", () => {
   if (!current) return;
   const blob = new Blob([JSON.stringify(current, null, 2) + "\n"], {type: "application/json"});
   const url = URL.createObjectURL(blob);
   const link = node("a");
   link.href = url;
-  link.download = "qualification-" + (current.intent?.topic ?? "semantic-search") + ".json";
+  link.download = "qualification-" + (current.intent?.topic ?? "search") + ".json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
