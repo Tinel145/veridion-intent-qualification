@@ -12,8 +12,8 @@ from pathlib import Path
 
 from catalog import load_companies
 from criteria import POLICIES
-from intent import parse_query
-from semantic import MODEL, DenseIndex
+from intent import UnsupportedQuery, parse_query
+from semantic import MODEL, DenseIndex, dense_ranking
 
 
 COMPARISONS = {'>': operator.gt, '<': operator.lt}
@@ -170,9 +170,44 @@ class SearchEngine:
 
     def search(self, query, limit, intent=None):
         if intent is None:
-            intent = parse_query(query)
+            try:
+                intent = parse_query(query)
+            except UnsupportedQuery:
+                if self.index is None:
+                    raise
+                return self.discover(query, limit)
         scores = self.index.scores(query) if self.index is not None else None
         return qualify(self.companies, intent, limit, scores, self.candidate_limit)
+
+    def discover(self, query, limit):
+        expanded = re.sub(r'\becomm?\b', 'e-commerce', query, flags=re.IGNORECASE)
+        scores = self.index.scores(expanded)
+        ranked = dense_ranking(self.companies, scores)[:min(25, self.candidate_limit)]
+        profiles = {company.id: company for company in self.companies}
+        return {
+            'intent': None,
+            'profiles_scanned': len(self.companies),
+            'retrieval': {
+                'mode': 'semantic_only',
+                'model': MODEL,
+                'eligible_profiles': len(self.companies),
+                'shortlisted_profiles': len(ranked),
+            },
+            'qualified_count': 0,
+            'needs_review_count': len(ranked),
+            'qualified': [],
+            'needs_review': [
+                {
+                    'profile_id': id_, 'name': profiles[id_].name,
+                    'website': profiles[id_].website, 'country': profiles[id_].country,
+                    'semantic_similarity': round(scores[id_], 4),
+                    'structured_evidence': [], 'criteria': [],
+                    'profile_excerpt': next(iter(profiles[id_].fields['description']), ''),
+                    'review_reasons': ['This query was searched by similarity. Its criteria are unverified.'],
+                }
+                for id_ in ranked[:limit]
+            ],
+        }
 
 
 def queries_from(path):
@@ -199,11 +234,10 @@ def main():
         queries = [args.query] if args.query is not None else queries_from(args.queries)
         if not queries:
             raise ValueError('At least one query is required')
-        intents = [(query, parse_query(query)) for query in queries]
         companies = list(load_companies(args.data))
         engine = SearchEngine(companies, args.mode, args.candidate_limit)
-        results = [{'query': query, **engine.search(query, args.limit, intent)}
-                   for query, intent in intents]
+        results = [{'query': query, **engine.search(query, args.limit)}
+                   for query in queries]
         output = results[0] if args.query is not None else results
         serialized = json.dumps(output, indent=2, ensure_ascii=False) + '\n'
         if args.output:

@@ -36,6 +36,6 @@ By default the engine checks up to 100 semantically ranked candidates per query 
 - `retrieval` reports the search mode and how many profiles survive the filters and make the shortlist.
 - `profile_id` is the one-based source line in the catalog.
 
-The query parser supports the 12 intent families in `queries.txt` and variations in wording, location and numeric thresholds. Unsupported formulations return an explicit error. [WRITEUP.md](WRITEUP.md) explains the architecture, results, failure cases and scaling. [results.json](results.json) contains all 12 batch results. [evaluation.json](evaluation.json) and [judgments.csv](judgments.csv) contain the benchmark and its relevance judgments.
+The query parser supports the 12 intent families in `queries.txt` and variations in wording, location and numeric thresholds. Other English queries use semantic search across the catalog and return up to 25 unverified suggestions. Rules mode requires a recognized query. [WRITEUP.md](WRITEUP.md) explains the architecture, results, failure cases and scaling. [results.json](results.json) contains all 12 batch results. [evaluation.json](evaluation.json) and [judgments.csv](judgments.csv) contain the benchmark and its relevance judgments.
 
 The stress report records the new-query probes, controlled profile scenarios, and the 25/50/100 candidate sweep.

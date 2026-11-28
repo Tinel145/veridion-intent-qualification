@@ -8,7 +8,7 @@ from pathlib import Path
 from threading import Timer
 
 from catalog import load_companies
-from intent import UnsupportedQuery, parse_query
+from intent import UnsupportedQuery
 from solution import SearchEngine, queries_from
 
 
@@ -74,11 +74,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.send_json(400, {'error': f'Enter a query of 1–{MAX_QUERY} characters.'})
             return
         try:
-            intent = parse_query(query.strip())
+            results = self.server.engine.search(query.strip(), len(self.server.engine.companies))
         except UnsupportedQuery:
             self.send_json(422, {'error': 'This query cannot be interpreted. Try an example or adapt its wording.'})
             return
-        results = self.server.engine.search(query.strip(), len(self.server.engine.companies), intent)
         self.send_json(200, {'query': query.strip(), **results})
 
 

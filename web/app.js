@@ -44,6 +44,13 @@ function renderCompany(profile, group) {
     }
     appendList(details, "Reasons to review", profile.review_reasons);
     appendList(details, "Structured evidence", profile.structured_evidence);
+    if (profile.profile_excerpt) {
+      details.append(node("h3", "", "Profile excerpt"), node("p", "", profile.profile_excerpt));
+    }
+    if (!profile.criteria.length) {
+      entry.append(details);
+      return;
+    }
     details.append(node("h3", "", "Business criteria"));
     const criteria = node("div", "criteria");
     for (const criterion of profile.criteria) {
@@ -98,9 +105,13 @@ function showResults(result) {
   document.getElementById("review-count").textContent = number.format(result.needs_review_count);
   document.getElementById("active-query").textContent = result.query;
   const retrieval = result.retrieval;
-  document.getElementById("retrieval-status").textContent = retrieval.mode === "hybrid"
-    ? "Semantic retrieval · " + number.format(retrieval.shortlisted_profiles) + " candidates checked for evidence"
-    : "Rules mode · " + number.format(retrieval.shortlisted_profiles) + " candidates checked for evidence";
+  const checked = number.format(retrieval.shortlisted_profiles) + " candidates checked for evidence";
+  const descriptions = {
+    hybrid: "Semantic retrieval · " + checked,
+    rules: "Rules mode · " + checked,
+    semantic_only: "Semantic search only · Query criteria are unverified",
+  };
+  document.getElementById("retrieval-status").textContent = descriptions[retrieval.mode];
   download.disabled = false;
   renderList();
 }
@@ -166,7 +177,7 @@ download.addEventListener("click", () => {
   const url = URL.createObjectURL(blob);
   const link = node("a");
   link.href = url;
-  link.download = "qualification-" + current.intent.topic + ".json";
+  link.download = "qualification-" + (current.intent?.topic ?? "semantic-search") + ".json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
